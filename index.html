@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reisdagen &amp; Vergoeding</title>
+    <style>
+        /* =========================================
+           Design Tokens & Basis Styling (Apple-stijl)
+           ========================================= */
+        :root {
+            --bg-page: #F5F5F7;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F2F2F7;
+            --bg-hover: #E9E9EE;
+            --text-primary: #1D1D1F;
+            --text-secondary: #6E6E73;
+            --text-tertiary: #8E8E93;
+            --accent: #0071E3;
+            --accent-hover: #0077ED;
+            --accent-soft: #E8F2FC;
+            --accent-border: #B3D4FC;
+            --indigo: #5856D6;
+            --indigo-soft: #EFEFFD;
+            --indigo-border: #C7C6F4;
+            --danger: #D70015;
+            --danger-soft: #FEECEE;
+            --border: #E5E5EA;
+            --border-strong: #D1D1D6;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            padding-bottom: 48px;
+        }
+
+        /* Expliciete SVG-icon afmetingen zodat iconen nooit te groot worden */
+        svg {
+            display: block;
+            flex-shrink: 0;
+        }
+        .icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        .icon-sm {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+        .icon-lg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Layout Container */
+        .app-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Header */
+        .app-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0071E3, #3694F7);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 113, 227, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .month-nav {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .month-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            min-width: 136px;
+            text-align: center;
+            color: var(--text-primary);
+            padding: 0 6px;
+            text-transform: capitalize;
+        }
+
+        /* Knoppen */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: inherit;
+            transition: all 0.15s ease;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 500;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+        }
+
+        .btn-icon:hover {
+            background: var(--bg-card);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #FFFFFF;
+            box-shadow: 0 1px 2px rgba(0, 113, 227, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+        }
+
+        .btn-ghost {
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .btn-danger-ghost {
+            color: var(--danger);
+        }
+
+        .btn-danger-ghost:hover {
+            background: var(--danger-soft);
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            border-radius: var(--radius-sm);
+        }
+
+        /* KPI Kaarten */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .kpi-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            line-height: 1.15;
+        }
+
+        .kpi-value.accent {
+            color: var(--accent);
+        }
+
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Kaart secties */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Kalender */
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .weekday-label {
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .day-cell {
+            position: relative;
+            min-height: 78px;
+            padding: 8px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+        }
+
+        .day-cell:hover {
+            border-color: var(--accent-border);
+            box-shadow: 0 2px 8px rgba(0, 113, 227, 0.08);
+        }
+
+        .day-cell.empty {
+            background: transparent;
+            border-color: transparent;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .day-cell.weekend {
+            background: #FAFAFC;
+        }
+
+        .day-cell.is-today {
+            box-shadow: inset 0 0 0 2px var(--accent);
+        }
+
+        .day-cell.status-standard {
+            background: var(--accent-soft);
+            border-color: var(--accent-border);
+        }
+
+        .day-cell.status-custom {
+            background: var(--indigo-soft);
+            border-color: var(--indigo-border);
+        }
+
+        .day-cell.status-none {
+            background: var(--bg-subtle);
+            border-color: var(--border-strong);
+        }
+
+        .day-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .day-number {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .day-cell.weekend .day-number {
+            color: var(--text-secondary);
+        }
+
+        .day-cell.status-none .day-number {
+            color: var(--text-secondary);
+        }
+
+        .day-cell.is-today .day-number {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .day-edit-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            opacity: 0.65;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .day-cell:hover .day-edit-btn,
+        .day-edit-btn:focus-visible {
+            opacity: 1;
+            color: var(--accent);
+            background: #FFFFFF;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .day-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            min-height: 20px;
+            margin-top: 6px;
+        }
+
+        .day-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: var(--radius-full);
+            max-width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .day-pill.standard {
+            background: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .day-pill.custom {
+            background: var(--indigo);
+            color: #FFFFFF;
+        }
+
+        .day-pill.none {
+            background: #E5E5EA;
+            color: #48484A;
+        }
+
+        .note-indicator {
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Legenda */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .legend-dot.standard { background: var(--accent); }
+        .legend-dot.custom { background: var(--indigo); }
+        .legend-dot.none { background: #8E8E93; }
+        .legend-dot.today {
+            background: transparent;
+            border: 2px solid var(--accent);
+        }
+
+        /* Filter Segmented Control */
+        .segmented-control {
+            display: inline-flex;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .segmented-btn {
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .segmented-btn.active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .table-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tabel */
+        .table-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .table-card-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        thead th {
+            background: #FAFAFC;
+            border-bottom: 1px solid var(--border);
+            padding: 11px 16px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #FAFAFC;
+        }
+
+        tbody tr.row-none {
+            background: #FAFAFC;
+            color: var(--text-secondary);
+        }
+
+        tfoot td {
+            background: #F5F5F7;
+            border-top: 1px solid var(--border-strong);
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-badge.standard {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .status-badge.custom {
+            background: var(--indigo-soft);
+            color: var(--indigo);
+        }
+
+        .status-badge.none {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .note-cell {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reason-text {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+        }
+
+        .note-text {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .empty-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* =========================================
+           Modals (standaard ALTIJD verborgen!)
+           ========================================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-modal);
+            width: 100%;
+            max-width: 460px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .modal-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            text-transform: capitalize;
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #FAFAFC;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+
+        .modal-footer-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Formulieren */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label.field-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .field-hint {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="time"],
+        textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-strong);
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.875rem;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-with-prefix {
+            padding-left: 28px !important;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="time"]:focus,
+        textarea:focus {
+            outline: none;
+            background: var(--bg-card);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+        }
+
+        /* Live werktijden samenvatting */
+        .worktime-section {
+            padding: 12px 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .worktime-section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .live-hours-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .live-hours-box strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .day-hours-badge {
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .day-cell.status-standard .day-hours-badge,
+        .day-cell.status-custom .day-hours-badge {
+            color: var(--text-primary);
+        }
+
+        .toggle-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #D1D1D6;
+            border-radius: var(--radius-full);
+            transition: background-color 0.2s ease;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            top: 3px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .switch input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(18px);
+        }
+
+        /* Chips voor snelle redenen & werkdagen */
+        .chips-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip-btn {
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 500;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .chip-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .chip-btn.active {
+            background: var(--text-primary);
+            color: #FFFFFF;
+            border-color: var(--text-primary);
+        }
+
+        .chip-btn.active-blue {
+            background: var(--accent);
+            color: #FFFFFF;
+            border-color: var(--accent);
+        }
+
+        /* Radio kaarten in Instellingen */
+        .mode-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mode-option {
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-strong);
+            background: var(--bg-subtle);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .mode-option.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .mode-option-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .mode-option-desc {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Toast notificatie */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: rgba(29, 29, 31, 0.92);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Print / PDF Weergave */
+        @media print {
+            body {
+                background: #FFFFFF;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .app-container {
+                max-width: 100%;
+                padding: 0;
+                gap: 12px;
+            }
+            .app-header,
+            .kpi-card,
+            .card,
+            .table-card {
+                box-shadow: none !important;
+                border: 1px solid #D1D1D6;
+                break-inside: avoid;
+            }
+            .day-cell {
+                min-height: 54px;
+            }
+        }
+
+        /* Responsief (Mobiel) */
+        @media (max-width: 900px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .kpi-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 16px;
+            }
+            .kpi-value {
+                font-size: 1.35rem;
+            }
+            .kpi-sub {
+                display: none;
+            }
+            .app-header {
+                padding: 14px 16px;
+            }
+            .month-label {
+                min-width: 112px;
+                font-size: 0.82rem;
+            }
+            .calendar-grid,
+            .calendar-weekdays {
+                gap: 4px;
+            }
+            .day-cell {
+                min-height: 60px;
+                padding: 5px;
+                border-radius: var(--radius-sm);
+            }
+            .day-number {
+                font-size: 0.78rem;
+            }
+            .day-edit-btn {
+                width: 20px;
+                height: 20px;
+            }
+            .day-pill {
+                font-size: 0.62rem;
+                padding: 1px 4px;
+            }
+            .card {
+                padding: 14px;
+            }
+            .form-row,
+            .form-row-3,
+            .mode-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg class="icon-lg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">Reisdagen &amp; Vergoeding</h1>
+                    <p class="brand-subtitle" id="headerSubtitle">Vaste dagvergoeding · € 5,00 per reisdag</p>
+                </div>
+            </div>
+
+            <div class="header-controls no-print">
+                <div class="month-nav" role="group" aria-label="Maandnavigatie">
+                    <button type="button" class="btn-icon" onclick="changeMonth(-1)" aria-label="Vorige maand">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <span class="month-label" id="currentMonthLabel">December 2026</span>
+                    <button type="button" class="btn-icon" onclick="changeMonth(1)" aria-label="Volgende maand">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <button type="button" class="btn btn-secondary" onclick="goToToday()">Vandaag</button>
+
+                <button type="button" class="btn btn-primary" onclick="openSettingsModal()">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    Instellingen
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Kaarten -->
+        <section class="kpi-grid" aria-label="Maandstatistieken">
+            <div class="kpi-card">
+                <div>
+                    <p class="kpi-label">Aantal reisdagen</p>
+                    <p class="kpi-value" id="kpiDays">0</p>
+                </div>
+                <p class="kpi-sub" id="kpiDaysSub">Gedeclareerde dagen deze maand</p>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <p class="kpi-label">Totaal gewerkte uren</p>
+                    <p class="kpi-value" id="kpiHours">0u 00m</p>
+                </div>
+                <p class="kpi-sub" id="kpiHoursSub">0,00 uur netto (na pauze)</p>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <p class="kpi-label" id="kpiMiddleLabel">Niet gedeclareerd</p>
+                    <p class="kpi-value" id="kpiMiddleValue">0</p>
+                </div>
+                <p class="kpi-sub" id="kpiMiddleSub">Dagen met vastgelegde reden</p>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <p class="kpi-label">Totale vergoeding</p>
+                    <p class="kpi-value accent" id="kpiTotalAmount">€ 0,00</p>
+                </div>
+                <p class="kpi-sub" id="kpiAmountSub">Op basis van vaste dagvergoeding</p>
+            </div>
+        </section>
+
+        <!-- Maandkalender -->
+        <section class="card" aria-label="Maandkalender">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Maandkalender</h2>
+                    <p class="card-subtitle no-print">Klik op een dag om snel aan/uit te zetten, of klik op het potloodje voor details en redenen.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm no-print" onclick="fillWorkdaysForMonth()">
+                    Vul vaste werkdagen in
+                </button>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+                <div class="weekday-label">Ma</div>
+                <div class="weekday-label">Di</div>
+                <div class="weekday-label">Wo</div>
+                <div class="weekday-label">Do</div>
+                <div class="weekday-label">Vr</div>
+                <div class="weekday-label">Za</div>
+                <div class="weekday-label">Zo</div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div class="legend">
+                <span class="legend-item"><span class="legend-dot standard"></span>Reisdag (standaard)</span>
+                <span class="legend-item"><span class="legend-dot custom"></span>Aangepast bedrag / rit</span>
+                <span class="legend-item"><span class="legend-dot none"></span>Niet gedeclareerd (met reden)</span>
+                <span class="legend-item"><span class="legend-dot today"></span>Vandaag</span>
+            </div>
+        </section>
+
+        <!-- Declaratieoverzicht Tabel -->
+        <section class="card table-card" aria-label="Declaratieoverzicht">
+            <div class="table-card-header">
+                <div>
+                    <h2 class="card-title">Declaratieoverzicht</h2>
+                    <p class="card-subtitle">Geregistreerde reisdagen en dagen met een reden/notitie</p>
+                </div>
+
+                <div class="table-actions no-print">
+                    <div class="segmented-control" role="group" aria-label="Filter overzicht">
+                        <button type="button" class="segmented-btn active" id="filterAllBtn" onclick="setTableFilter('all')">
+                            Alle met notitie/declaratie
+                        </button>
+                        <button type="button" class="segmented-btn" id="filterDeclaredBtn" onclick="setTableFilter('declared')">
+                            Alleen reisdagen
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="exportCSV()">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Exporteer CSV
+                    </button>
+
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Afdrukken / PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Status</th>
+                            <th>Reden / Notitie</th>
+                            <th>Tijden</th>
+                            <th class="text-right">Pauze</th>
+                            <th class="text-right">Netto uren</th>
+                            <th class="text-right" id="tableValueHeader">Bedrag (€)</th>
+                            <th class="text-right no-print">Actie</th>
+                        </tr>
+                    </thead>
+                    <tbody id="declarationTableBody"></tbody>
+                    <tfoot id="declarationTableFoot" class="hidden">
+                        <tr>
+                            <td colspan="5">
+                                Totaal (<span id="footDaysCount">0</span> reisdagen<span id="footKmSummary" class="hidden"></span>)
+                            </td>
+                            <td class="text-right" id="footHoursTotal">0,00</td>
+                            <td class="text-right" id="footAmountTotal">€ 0,00</td>
+                            <td class="no-print"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div class="empty-state hidden" id="emptyTableState">
+                    Nog geen reisdagen of notities vastgelegd voor deze maand. Klik op een dag in de kalender om te beginnen.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal: Dag Details -->
+    <div class="modal-backdrop" id="dayModal" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle" onclick="handleBackdropClick(event, 'dayModal')">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="dayModalTitle">Dag bewerken</h3>
+                    <p class="modal-subtitle" id="dayModalDateSubtitle">-</p>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeDayModal()" aria-label="Sluiten">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="dayForm" onsubmit="saveDayDetails(event)">
+                <input type="hidden" id="dayModalDateKey">
+
+                <div class="modal-body">
+                    <!-- Toggle: Reisdag declareren -->
+                    <div class="toggle-box">
+                        <div>
+                            <p class="toggle-title">Reisdag declareren</p>
+                            <p class="toggle-sub" id="dayDeclareToggleSub">Deze dag telt mee voor de vergoeding</p>
+                        </div>
+                        <label class="switch" aria-label="Reisdag declareren">
+                            <input type="checkbox" id="dayDeclareToggle" onchange="handleDeclareToggle()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Velden wanneer AAN -->
+                    <div id="declaredFieldsGroup" style="display: flex; flex-direction: column; gap: 14px;">
+                        <div class="form-group" id="dayAmountGroup">
+                            <label class="field-label" for="dayAmount">Vergoeding voor deze dag (€)</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">€</span>
+                                <input type="number" id="dayAmount" class="input-with-prefix" step="0.01" min="0">
+                            </div>
+                            <span class="field-hint">Laat het standaardbedrag staan of vul een afwijkend bedrag in.</span>
+                        </div>
+
+                        <div class="form-group hidden" id="dayKmGroup">
+                            <label class="field-label" for="dayKm">Afstand (km)</label>
+                            <input type="number" id="dayKm" step="0.1" min="0">
+                            <span class="field-hint">Standaard afstand wordt gebruikt tenzij je dit aanpast.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label" for="dayNote">Notitie <span style="font-weight: 400; color: var(--text-secondary);">(optioneel)</span></label>
+                            <input type="text" id="dayNote" placeholder="Bijv. Halve dag, klantbezoek">
+                        </div>
+                    </div>
+
+                    <!-- Velden wanneer UIT -->
+                    <div id="notDeclaredFieldsGroup" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+                        <div class="form-group">
+                            <span class="field-label">Reden (geen reisdag)</span>
+                            <div class="chips-group" id="reasonChipsContainer"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label" for="dayReasonNote">Toelichting / notitie <span style="font-weight: 400; color: var(--text-secondary);">(optioneel)</span></label>
+                            <textarea id="dayReasonNote" placeholder="Bijv. Ochtend thuisgewerkt, middag vrij"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Werktijden & Pauze -->
+                    <div class="worktime-section">
+                        <div class="worktime-section-title">
+                            <span>Werktijden &amp; Pauze</span>
+                            <label class="checkbox-label" style="font-size: 0.74rem; font-weight: 500; color: var(--text-secondary);">
+                                <input type="checkbox" id="dayTrackHours" checked onchange="handleTrackHoursToggle()">
+                                Uren registreren
+                            </label>
+                        </div>
+
+                        <div id="dayWorktimeFields">
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label class="field-label" for="dayStartTime">Begintijd</label>
+                                    <input type="time" id="dayStartTime" value="07:30" oninput="updateLiveHoursPreview()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="dayEndTime">Eindtijd</label>
+                                    <input type="time" id="dayEndTime" value="17:00" oninput="updateLiveHoursPreview()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="dayBreakMinutes">Pauze (min)</label>
+                                    <input type="number" id="dayBreakMinutes" step="5" min="0" value="60" oninput="updateLiveHoursPreview()">
+                                </div>
+                            </div>
+
+                            <div class="live-hours-box" id="liveHoursPreview" style="margin-top: 8px;">
+                                <span>Bruto: 9u 30m − Pauze: 1u 00m</span>
+                                <strong>Netto: 8u 30m (8,50 uur)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Instellingen -->
+    <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" onclick="handleBackdropClick(event, 'settingsModal')">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="settingsModalTitle">Instellingen</h3>
+                    <p class="modal-subtitle">Stel je vergoeding en vaste werkdagen in</p>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeSettingsModal()" aria-label="Sluiten">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="settingsForm" onsubmit="saveSettings(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <span class="field-label">Vergoedingstype</span>
+                        <div class="mode-selector">
+                            <button type="button" class="mode-option active" id="modeDailyBtn" onclick="setTempMode('daily')">
+                                <span class="mode-option-title">Vaste dagvergoeding</span>
+                                <span class="mode-option-desc">Vast bedrag per reisdag</span>
+                            </button>
+                            <button type="button" class="mode-option" id="modeKmBtn" onclick="setTempMode('km')">
+                                <span class="mode-option-title">Per kilometer</span>
+                                <span class="mode-option-desc">Vergoeding op basis van km</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vaste dagvergoeding -->
+                    <div class="form-group" id="dailySettingsGroup">
+                        <label class="field-label" for="settingDailyAmount">Vergoeding per dag (€)</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">€</span>
+                            <input type="number" id="settingDailyAmount" class="input-with-prefix" step="0.01" min="0" value="5.00">
+                        </div>
+                    </div>
+
+                    <!-- Kilometer instellingen -->
+                    <div id="kmSettingsGroup" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="field-label" for="settingSingleKm">Enkele reis (km)</label>
+                                <input type="number" id="settingSingleKm" step="0.1" min="0" value="25">
+                            </div>
+                            <div class="form-group">
+                                <label class="field-label" for="settingRatePerKm">Kilometervergoeding (€/km)</label>
+                                <div class="input-wrapper">
+                                    <span class="input-prefix">€</span>
+                                    <input type="number" id="settingRatePerKm" class="input-with-prefix" step="0.01" min="0" value="0.23">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="align-items: end;">
+                            <div class="form-group">
+                                <label class="field-label" for="settingMaxKmPerDay">Max km per dag <span style="font-weight: 400; color: var(--text-secondary);">(optioneel)</span></label>
+                                <input type="number" id="settingMaxKmPerDay" step="0.1" min="0" placeholder="Geen limiet">
+                            </div>
+                            <div class="form-group" style="padding-bottom: 8px;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="settingRoundTrip" checked>
+                                    Retour (×2)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vaste werkdagen -->
+                    <div class="form-group">
+                        <span class="field-label">Vaste werkdagen</span>
+                        <div class="chips-group" id="workdaysChipsContainer"></div>
+                        <button type="button" class="btn btn-secondary btn-sm" style="align-self: flex-start; margin-top: 6px;" onclick="fillWorkdaysFromSettings()">
+                            Vul vaste werkdagen in voor deze maand
+                        </button>
+                    </div>
+
+                    <!-- Standaard Werktijden & Pauze -->
+                    <div class="worktime-section">
+                        <span class="worktime-section-title">Standaard werktijden &amp; pauze</span>
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label class="field-label" for="settingStartTime">Begintijd</label>
+                                <input type="time" id="settingStartTime" value="07:30">
+                            </div>
+                            <div class="form-group">
+                                <label class="field-label" for="settingEndTime">Eindtijd</label>
+                                <input type="time" id="settingEndTime" value="17:00">
+                            </div>
+                            <div class="form-group">
+                                <label class="field-label" for="settingBreakMinutes">Pauze (min)</label>
+                                <input type="number" id="settingBreakMinutes" step="5" min="0" value="60">
+                            </div>
+                        </div>
+                        <label class="checkbox-label" style="font-size: 0.78rem; color: var(--text-secondary);">
+                            <input type="checkbox" id="settingApplyDefaultTimes" checked>
+                            Gebruik standaard werktijden/pauze op gedeclareerde dagen zonder eigen tijden
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // =========================================
+        // Constanten & Standaardwaarden
+        // =========================================
+        const STORAGE_KEY_SETTINGS = 'reisdagen_vergoeding_settings_v2';
+        const STORAGE_KEY_DAYS = 'reisdagen_vergoeding_days_v2';
+
+        const MONTH_NAMES = [
+            'januari', 'februari', 'maart', 'april', 'mei', 'juni',
+            'juli', 'augustus', 'september', 'oktober', 'november', 'december'
+        ];
+        const DAY_NAMES_FULL = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+        const WORKDAY_OPTIONS = [
+            { day: 1, label: 'Ma' },
+            { day: 2, label: 'Di' },
+            { day: 3, label: 'Wo' },
+            { day: 4, label: 'Do' },
+            { day: 5, label: 'Vr' },
+            { day: 6, label: 'Za' },
+            { day: 0, label: 'Zo' }
+        ];
+        const REASON_OPTIONS = [
+            { value: 'Thuisgewerkt', short: 'Thuis' },
+            { value: 'Ziek', short: 'Ziek' },
+            { value: 'Vrij / Vakantie', short: 'Vrij' },
+            { value: 'Feestdag', short: 'Feestdag' },
+            { value: 'Anders', short: 'Anders' }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            mode: 'daily', // 'daily' | 'km'
+            dailyAmount: 5.00,
+            ratePerKm: 0.23,
+            singleKm: 25,
+            roundTrip: true,
+            maxKmPerDay: null,
+            workdays: [1, 2, 3, 4, 5], // Ma t/m Vr
+            defaultStartTime: '07:30',
+            defaultEndTime: '17:00',
+            defaultBreakMinutes: 60,
+            applyDefaultTimes: true
+        };
+
+        // App State
+        let settings = { ...DEFAULT_SETTINGS };
+        // Structuur: { 'YYYY-MM-DD': { type: 'standard'|'custom'|'none', amount: number|null, km: number|null, reason: string, note: string } }
+        let recordedDays = {};
+
+        const today = new Date();
+        let currentYear = today.getFullYear();
+        let currentMonth = today.getMonth();
+
+        let tableFilter = 'all'; // 'all' | 'declared'
+        let tempMode = 'daily';
+        let tempWorkdays = [];
+        let tempReason = 'Thuisgewerkt';
+        let toastTimer = null;
+
+        // =========================================
+        // Opslag (localStorage)
+        // =========================================
+        function loadData() {
+            try {
+                const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (savedSettings) {
+                    settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+                }
+                const savedDays = localStorage.getItem(STORAGE_KEY_DAYS);
+                if (savedDays) {
+                    recordedDays = JSON.parse(savedDays) || {};
+                }
+            } catch (err) {
+                console.warn('Kon gegevens niet laden uit localStorage:', err);
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+                localStorage.setItem(STORAGE_KEY_DAYS, JSON.stringify(recordedDays));
+            } catch (err) {
+                console.warn('Kon gegevens niet opslaan in localStorage:', err);
+            }
+        }
+
+        // =========================================
+        // Hulpfuncties
+        // =========================================
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function toDateKey(year, month, day) {
+            return `${year}-${pad(month + 1)}-${pad(day)}`;
+        }
+
+        function formatDateNL(dateKey) {
+            const [y, m, d] = dateKey.split('-');
+            return `${d}-${m}-${y}`;
+        }
+
+        function getDayOfWeek(dateKey) {
+            const [y, m, d] = dateKey.split('-').map(Number);
+            return new Date(y, m - 1, d).getDay();
+        }
+
+        function getDayNameNL(dateKey) {
+            return DAY_NAMES_FULL[getDayOfWeek(dateKey)];
+        }
+
+        function formatEuro(amount) {
+            return '€ ' + Number(amount).toFixed(2).replace('.', ',');
+        }
+
+        function formatNumber(val) {
+            return Number(val).toFixed(1).replace('.', ',').replace(/,0$/, '');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getDefaultDailyKm() {
+            const base = Number(settings.singleKm) || 0;
+            return settings.roundTrip ? base * 2 : base;
+        }
+
+        function getEntryKm(entry) {
+            if (!entry || entry.type === 'none') return 0;
+            let km = (entry.km !== null && entry.km !== undefined && !isNaN(entry.km))
+                ? Number(entry.km)
+                : getDefaultDailyKm();
+            if (settings.maxKmPerDay && Number(settings.maxKmPerDay) > 0) {
+                km = Math.min(km, Number(settings.maxKmPerDay));
+            }
+            return km;
+        }
+
+        function getEntryAmount(entry) {
+            if (!entry || entry.type === 'none') return 0;
+            if (settings.mode === 'km') {
+                return getEntryKm(entry) * (Number(settings.ratePerKm) || 0);
+            }
+            return (entry.amount !== null && entry.amount !== undefined && !isNaN(entry.amount))
+                ? Number(entry.amount)
+                : (Number(settings.dailyAmount) || 0);
+        }
+
+        function getShortReason(reason) {
+            const found = REASON_OPTIONS.find(r => r.value === reason);
+            return found ? found.short : (reason || 'Reden');
+        }
+
+        function getTypeLabel(type) {
+            if (type === 'custom') return 'Aangepast';
+            if (type === 'none') return 'Niet gedeclareerd';
+            return 'Reisdag';
+        }
+
+        // Werktijden & Pauze hulpfuncties
+        function parseTimeToMinutes(timeStr) {
+            if (!timeStr || !/^\d{2}:\d{2}$/.test(timeStr)) return null;
+            const [h, m] = timeStr.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function formatMinutesHM(totalMinutes) {
+            const safe = Math.max(0, Math.round(totalMinutes));
+            const h = Math.floor(safe / 60);
+            const m = safe % 60;
+            return `${h}u ${pad(m)}m`;
+        }
+
+        function formatHoursDecimal(totalMinutes) {
+            return (Math.max(0, totalMinutes) / 60).toFixed(2).replace('.', ',');
+        }
+
+        function formatHoursShort(totalMinutes) {
+            const val = Math.max(0, totalMinutes) / 60;
+            return val.toFixed(1).replace('.', ',').replace(/,0$/, '') + 'u';
+        }
+
+        function getEntryWorktime(entry) {
+            if (!entry) return { hasHours: false, startTime: '', endTime: '', breakMinutes: 0, grossMinutes: 0, netMinutes: 0 };
+
+            const hasExplicitTimes = Boolean(entry.startTime && entry.endTime);
+            const canUseDefault = entry.type !== 'none' && settings.applyDefaultTimes && !entry.noHours;
+
+            if (!hasExplicitTimes && !canUseDefault) {
+                return { hasHours: false, startTime: '', endTime: '', breakMinutes: 0, grossMinutes: 0, netMinutes: 0 };
+            }
+
+            const startTime = hasExplicitTimes ? entry.startTime : (settings.defaultStartTime || '07:30');
+            const endTime = hasExplicitTimes ? entry.endTime : (settings.defaultEndTime || '17:00');
+            const breakMinutes = (entry.breakMinutes !== null && entry.breakMinutes !== undefined && !isNaN(entry.breakMinutes))
+                ? Math.max(0, Number(entry.breakMinutes))
+                : Math.max(0, Number(settings.defaultBreakMinutes ?? 60));
+
+            const startMin = parseTimeToMinutes(startTime);
+            const endMin = parseTimeToMinutes(endTime);
+            if (startMin === null || endMin === null) {
+                return { hasHours: false, startTime: '', endTime: '', breakMinutes: 0, grossMinutes: 0, netMinutes: 0 };
+            }
+
+            let grossMinutes = endMin - startMin;
+            if (grossMinutes < 0) grossMinutes = 0;
+            const netMinutes = Math.max(0, grossMinutes - breakMinutes);
+
+            return { hasHours: true, startTime, endTime, breakMinutes, grossMinutes, netMinutes };
+        }
+
+        function getMonthEntries() {
+            const prefix = `${currentYear}-${pad(currentMonth + 1)}-`;
+            return Object.keys(recordedDays)
+                .filter(k => k.startsWith(prefix))
+                .sort()
+                .map(dateKey => ({ dateKey, ...recordedDays[dateKey] }));
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        // =========================================
+        // Navigatie & Acties
+        // =========================================
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear -= 1;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear += 1;
+            }
+            renderAll();
+        }
+
+        function goToToday() {
+            currentYear = today.getFullYear();
+            currentMonth = today.getMonth();
+            renderAll();
+        }
+
+        function toggleDayQuick(dateKey) {
+            const existing = recordedDays[dateKey];
+            if (existing && existing.type !== 'none') {
+                delete recordedDays[dateKey];
+                showToast('Reisdag verwijderd');
+            } else {
+                recordedDays[dateKey] = {
+                    type: 'standard',
+                    amount: null,
+                    km: null,
+                    reason: '',
+                    note: ''
+                };
+                showToast('Reisdag toegevoegd');
+            }
+            saveData();
+            renderAll();
+        }
+
+        function fillWorkdaysForMonth() {
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            let added = 0;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateKey = toDateKey(currentYear, currentMonth, d);
+                const dow = new Date(currentYear, currentMonth, d).getDay();
+                if (settings.workdays.includes(dow) && !recordedDays[dateKey]) {
+                    recordedDays[dateKey] = {
+                        type: 'standard',
+                        amount: null,
+                        km: null,
+                        reason: '',
+                        note: ''
+                    };
+                    added++;
+                }
+            }
+            saveData();
+            renderAll();
+            showToast(added > 0 ? `${added} werkdagen ingevuld` : 'Alle vaste werkdagen zijn al ingevuld');
+        }
+
+        function fillWorkdaysFromSettings() {
+            settings.workdays = [...tempWorkdays];
+            saveData();
+            fillWorkdaysForMonth();
+        }
+
+        function clearCurrentMonth() {
+            const prefix = `${currentYear}-${pad(currentMonth + 1)}-`;
+            let count = 0;
+            Object.keys(recordedDays).forEach(k => {
+                if (k.startsWith(prefix)) {
+                    delete recordedDays[k];
+                    count++;
+                }
+            });
+            saveData();
+            closeSettingsModal();
+            renderAll();
+            showToast(count > 0 ? 'Maand gewist' : 'Geen gegevens in deze maand');
+        }
+
+        function setTableFilter(filter) {
+            tableFilter = filter;
+            document.getElementById('filterAllBtn').classList.toggle('active', filter === 'all');
+            document.getElementById('filterDeclaredBtn').classList.toggle('active', filter === 'declared');
+            renderKPIsAndTable();
+        }
+
+        // =========================================
+        // Rendering
+        // =========================================
+        function renderAll() {
+            document.getElementById('currentMonthLabel').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+            const sub = document.getElementById('headerSubtitle');
+            if (settings.mode === 'km') {
+                sub.textContent = `Kilometervergoeding · ${formatEuro(settings.ratePerKm)}/km (${formatNumber(getDefaultDailyKm())} km/dag)`;
+            } else {
+                sub.textContent = `Vaste dagvergoeding · ${formatEuro(settings.dailyAmount)} per reisdag`;
+            }
+
+            renderCalendar();
+            renderKPIsAndTable();
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const startOffset = (firstDay + 6) % 7; // Maandag = 0
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const todayKey = toDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+            for (let i = 0; i < startOffset; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'day-cell empty';
+                grid.appendChild(empty);
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateKey = toDateKey(currentYear, currentMonth, d);
+                const dow = new Date(currentYear, currentMonth, d).getDay();
+                const isWeekend = (dow === 0 || dow === 6);
+                const isToday = (dateKey === todayKey);
+                const record = recordedDays[dateKey];
+
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+                if (isWeekend && !record) cell.classList.add('weekend');
+                if (isToday) cell.classList.add('is-today');
+                if (record) cell.classList.add(`status-${record.type}`);
+
+                cell.onclick = () => toggleDayQuick(dateKey);
+
+                // Top rij: dagnummer + potloodje
+                const topRow = document.createElement('div');
+                topRow.className = 'day-top';
+
+                const num = document.createElement('span');
+                num.className = 'day-number';
+                num.textContent = d;
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'day-edit-btn no-print';
+                editBtn.title = 'Details & notitie bewerken';
+                editBtn.setAttribute('aria-label', `Details bewerken voor ${formatDateNL(dateKey)}`);
+                editBtn.innerHTML = `<svg class="icon-sm" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+                editBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    openDayModal(dateKey);
+                };
+
+                topRow.appendChild(num);
+                topRow.appendChild(editBtn);
+
+                // Bottom rij: status badge + eventueel notitie-icoon
+                const bottomRow = document.createElement('div');
+                bottomRow.className = 'day-bottom';
+
+                if (record) {
+                    const pill = document.createElement('span');
+                    pill.className = `day-pill ${record.type}`;
+                    if (record.type === 'none') {
+                        pill.textContent = getShortReason(record.reason);
+                    } else if (settings.mode === 'km') {
+                        pill.textContent = `${formatNumber(getEntryKm(record))} km`;
+                    } else {
+                        pill.textContent = formatEuro(getEntryAmount(record));
+                    }
+                    bottomRow.appendChild(pill);
+
+                    const wt = getEntryWorktime(record);
+                    if (wt.hasHours && wt.netMinutes > 0) {
+                        const hoursSpan = document.createElement('span');
+                        hoursSpan.className = 'day-hours-badge';
+                        hoursSpan.textContent = formatHoursShort(wt.netMinutes);
+                        hoursSpan.title = `${wt.startTime}–${wt.endTime} (pauze ${wt.breakMinutes} min)`;
+                        bottomRow.appendChild(hoursSpan);
+                    } else if (record.note) {
+                        const noteIcon = document.createElement('span');
+                        noteIcon.className = 'note-indicator';
+                        noteIcon.title = record.note;
+                        noteIcon.innerHTML = `<svg class="icon-sm" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
+                        bottomRow.appendChild(noteIcon);
+                    }
+                }
+
+                cell.appendChild(topRow);
+                cell.appendChild(bottomRow);
+                grid.appendChild(cell);
+            }
+        }
+
+        function renderKPIsAndTable() {
+            const entries = getMonthEntries();
+            let travelDaysCount = 0;
+            let nonDeclaredCount = 0;
+            let totalKm = 0;
+            let totalAmount = 0;
+            let totalNetMinutes = 0;
+
+            entries.forEach(entry => {
+                const wt = getEntryWorktime(entry);
+                if (wt.hasHours) totalNetMinutes += wt.netMinutes;
+
+                if (entry.type === 'none') {
+                    nonDeclaredCount++;
+                } else {
+                    travelDaysCount++;
+                    totalAmount += getEntryAmount(entry);
+                    if (settings.mode === 'km') {
+                        totalKm += getEntryKm(entry);
+                    }
+                }
+            });
+
+            // KPI's
+            document.getElementById('kpiDays').textContent = travelDaysCount;
+            document.getElementById('kpiHours').textContent = formatMinutesHM(totalNetMinutes);
+            document.getElementById('kpiHoursSub').textContent = `${formatHoursDecimal(totalNetMinutes)} uur netto (na pauze)`;
+            document.getElementById('kpiTotalAmount').textContent = formatEuro(totalAmount);
+
+            const middleLabel = document.getElementById('kpiMiddleLabel');
+            const middleValue = document.getElementById('kpiMiddleValue');
+            const middleSub = document.getElementById('kpiMiddleSub');
+            const amountSub = document.getElementById('kpiAmountSub');
+            const tableValueHeader = document.getElementById('tableValueHeader');
+
+            if (settings.mode === 'km') {
+                middleLabel.textContent = 'Totaal km';
+                middleValue.textContent = `${formatNumber(totalKm)} km`;
+                middleSub.textContent = `${formatEuro(settings.ratePerKm)} per km`;
+                amountSub.textContent = 'Op basis van gereden kilometers';
+                tableValueHeader.textContent = 'Afstand / Bedrag';
+            } else {
+                middleLabel.textContent = 'Niet gedeclareerd';
+                middleValue.textContent = nonDeclaredCount;
+                middleSub.textContent = 'Dagen met vastgelegde reden';
+                amountSub.textContent = `Op basis van ${formatEuro(settings.dailyAmount)} per dag`;
+                tableValueHeader.textContent = 'Bedrag (€)';
+            }
+
+            // Tabel
+            const tbody = document.getElementById('declarationTableBody');
+            const tfoot = document.getElementById('declarationTableFoot');
+            const emptyState = document.getElementById('emptyTableState');
+            tbody.innerHTML = '';
+
+            const filtered = tableFilter === 'declared'
+                ? entries.filter(e => e.type !== 'none')
+                : entries;
+
+            if (filtered.length === 0) {
+                tfoot.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tfoot.classList.remove('hidden');
+
+            filtered.forEach(entry => {
+                const amount = getEntryAmount(entry);
+                const km = getEntryKm(entry);
+                const wt = getEntryWorktime(entry);
+
+                const tr = document.createElement('tr');
+                if (entry.type === 'none') tr.className = 'row-none';
+
+                const valueText = (settings.mode === 'km' && entry.type !== 'none')
+                    ? `${formatNumber(km)} km · ${formatEuro(amount)}`
+                    : formatEuro(amount);
+
+                const reasonHtml = (entry.type === 'none' && entry.reason)
+                    ? `<span class="reason-text">${escapeHtml(entry.reason)}</span>`
+                    : '';
+                const noteHtml = entry.note
+                    ? `<span class="note-text">${escapeHtml(entry.note)}</span>`
+                    : (!reasonHtml ? '<span class="note-text">—</span>' : '');
+
+                const timesText = wt.hasHours ? `${wt.startTime}–${wt.endTime}` : '—';
+                const breakText = wt.hasHours ? `${wt.breakMinutes} min` : '—';
+                const netHoursText = wt.hasHours ? formatHoursDecimal(wt.netMinutes) : '—';
+
+                tr.innerHTML = `
+                    <td style="white-space: nowrap; font-weight: 500;">
+                        ${formatDateNL(entry.dateKey)}
+                        <span style="color: var(--text-secondary); font-weight: 400; text-transform: capitalize; margin-left: 4px;">${getDayNameNL(entry.dateKey)}</span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${entry.type}">${getTypeLabel(entry.type)}</span>
+                    </td>
+                    <td>
+                        <div class="note-cell">${reasonHtml}${noteHtml}</div>
+                    </td>
+                    <td style="white-space: nowrap; color: var(--text-secondary);">
+                        ${timesText}
+                    </td>
+                    <td class="text-right" style="white-space: nowrap; color: var(--text-secondary);">
+                        ${breakText}
+                    </td>
+                    <td class="text-right" style="white-space: nowrap; font-weight: 500;">
+                        ${netHoursText}
+                    </td>
+                    <td class="text-right" style="white-space: nowrap; font-weight: 600;">
+                        ${valueText}
+                    </td>
+                    <td class="text-right no-print">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="openDayModal('${entry.dateKey}')" aria-label="Bewerken">
+                            Bewerk
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('footDaysCount').textContent = travelDaysCount;
+            document.getElementById('footHoursTotal').textContent = formatHoursDecimal(totalNetMinutes);
+            document.getElementById('footAmountTotal').textContent = formatEuro(totalAmount);
+            const footKm = document.getElementById('footKmSummary');
+            if (settings.mode === 'km') {
+                footKm.textContent = ` · ${formatNumber(totalKm)} km`;
+                footKm.classList.remove('hidden');
+            } else {
+                footKm.classList.add('hidden');
+            }
+        }
+
+        // =========================================
+        // Dag Details Modal
+        // =========================================
+        function renderReasonChips() {
+            const container = document.getElementById('reasonChipsContainer');
+            container.innerHTML = '';
+            REASON_OPTIONS.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `chip-btn ${tempReason === opt.value ? 'active' : ''}`;
+                btn.textContent = opt.value;
+                btn.onclick = () => {
+                    tempReason = opt.value;
+                    renderReasonChips();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function handleDeclareToggle() {
+            const isDeclared = document.getElementById('dayDeclareToggle').checked;
+            document.getElementById('declaredFieldsGroup').classList.toggle('hidden', !isDeclared);
+            document.getElementById('notDeclaredFieldsGroup').classList.toggle('hidden', isDeclared);
+            document.getElementById('dayDeclareToggleSub').textContent = isDeclared
+                ? 'Deze dag telt mee voor de vergoeding'
+                : 'Geen vergoeding (€ 0,00) — leg de reden vast';
+            if (!isDeclared) {
+                renderReasonChips();
+                const trackEl = document.getElementById('dayTrackHours');
+                if (tempReason === 'Thuisgewerkt') {
+                    trackEl.checked = true;
+                } else if (['Ziek', 'Vrij / Vakantie', 'Feestdag'].includes(tempReason)) {
+                    trackEl.checked = false;
+                }
+                handleTrackHoursToggle();
+            }
+        }
+
+        function handleTrackHoursToggle() {
+            const track = document.getElementById('dayTrackHours').checked;
+            document.getElementById('dayWorktimeFields').classList.toggle('hidden', !track);
+            if (track) updateLiveHoursPreview();
+        }
+
+        function updateLiveHoursPreview() {
+            const startStr = document.getElementById('dayStartTime').value;
+            const endStr = document.getElementById('dayEndTime').value;
+            const breakMin = Math.max(0, parseInt(document.getElementById('dayBreakMinutes').value, 10) || 0);
+            const preview = document.getElementById('liveHoursPreview');
+
+            const startMin = parseTimeToMinutes(startStr);
+            const endMin = parseTimeToMinutes(endStr);
+            if (startMin === null || endMin === null || endMin < startMin) {
+                preview.innerHTML = '<span>Vul een geldige begin- en eindtijd in</span><strong>—</strong>';
+                return;
+            }
+
+            const grossMin = endMin - startMin;
+            const netMin = Math.max(0, grossMin - breakMin);
+            preview.innerHTML = `
+                <span>Bruto: ${formatMinutesHM(grossMin)} − Pauze: ${formatMinutesHM(breakMin)}</span>
+                <strong>Netto: ${formatMinutesHM(netMin)} (${formatHoursDecimal(netMin)} uur)</strong>
+            `;
+        }
+
+        function openDayModal(dateKey) {
+            const existing = recordedDays[dateKey];
+            document.getElementById('dayModalDateKey').value = dateKey;
+            document.getElementById('dayModalTitle').textContent = existing ? 'Dag bewerken' : 'Dag toevoegen';
+            document.getElementById('dayModalDateSubtitle').textContent = `${getDayNameNL(dateKey)} ${formatDateNL(dateKey)}`;
+
+            const isKmMode = settings.mode === 'km';
+            document.getElementById('dayAmountGroup').classList.toggle('hidden', isKmMode);
+            document.getElementById('dayKmGroup').classList.toggle('hidden', !isKmMode);
+
+            const declareToggle = document.getElementById('dayDeclareToggle');
+            const amountEl = document.getElementById('dayAmount');
+            const kmEl = document.getElementById('dayKm');
+            const noteEl = document.getElementById('dayNote');
+            const reasonNoteEl = document.getElementById('dayReasonNote');
+            const trackHoursEl = document.getElementById('dayTrackHours');
+            const startTimeEl = document.getElementById('dayStartTime');
+            const endTimeEl = document.getElementById('dayEndTime');
+            const breakEl = document.getElementById('dayBreakMinutes');
+            const deleteBtn = document.getElementById('dayDeleteBtn');
+
+            if (existing) {
+                const isDeclared = existing.type !== 'none';
+                declareToggle.checked = isDeclared;
+                amountEl.value = isDeclared ? (existing.amount ?? settings.dailyAmount) : settings.dailyAmount;
+                kmEl.value = isDeclared ? (existing.km ?? getDefaultDailyKm()) : getDefaultDailyKm();
+                noteEl.value = isDeclared ? (existing.note || '') : '';
+                tempReason = existing.reason || 'Thuisgewerkt';
+                reasonNoteEl.value = !isDeclared ? (existing.note || '') : '';
+
+                const wt = getEntryWorktime(existing);
+                trackHoursEl.checked = wt.hasHours;
+                startTimeEl.value = existing.startTime || settings.defaultStartTime || '07:30';
+                endTimeEl.value = existing.endTime || settings.defaultEndTime || '17:00';
+                breakEl.value = (existing.breakMinutes !== null && existing.breakMinutes !== undefined)
+                    ? existing.breakMinutes
+                    : (settings.defaultBreakMinutes ?? 60);
+
+                deleteBtn.style.visibility = 'visible';
+            } else {
+                declareToggle.checked = true;
+                amountEl.value = settings.dailyAmount;
+                kmEl.value = getDefaultDailyKm();
+                noteEl.value = '';
+                tempReason = 'Thuisgewerkt';
+                reasonNoteEl.value = '';
+
+                trackHoursEl.checked = true;
+                startTimeEl.value = settings.defaultStartTime || '07:30';
+                endTimeEl.value = settings.defaultEndTime || '17:00';
+                breakEl.value = settings.defaultBreakMinutes ?? 60;
+
+                deleteBtn.style.visibility = 'hidden';
+            }
+
+            handleDeclareToggle();
+            handleTrackHoursToggle();
+            document.getElementById('dayModal').classList.add('open');
+        }
+
+        function closeDayModal() {
+            document.getElementById('dayModal').classList.remove('open');
+        }
+
+        function saveDayDetails(event) {
+            event.preventDefault();
+            const dateKey = document.getElementById('dayModalDateKey').value;
+            const isDeclared = document.getElementById('dayDeclareToggle').checked;
+            const trackHours = document.getElementById('dayTrackHours').checked;
+
+            let entry = {
+                type: 'standard',
+                amount: null,
+                km: null,
+                reason: '',
+                note: '',
+                startTime: null,
+                endTime: null,
+                breakMinutes: null,
+                noHours: !trackHours
+            };
+
+            if (trackHours) {
+                entry.startTime = document.getElementById('dayStartTime').value || settings.defaultStartTime || '07:30';
+                entry.endTime = document.getElementById('dayEndTime').value || settings.defaultEndTime || '17:00';
+                const parsedBreak = parseInt(document.getElementById('dayBreakMinutes').value, 10);
+                entry.breakMinutes = isNaN(parsedBreak) ? 0 : Math.max(0, parsedBreak);
+            }
+
+            if (!isDeclared) {
+                entry.type = 'none';
+                entry.amount = 0;
+                entry.km = 0;
+                entry.reason = tempReason || 'Anders';
+                entry.note = document.getElementById('dayReasonNote').value.trim();
+            } else {
+                entry.note = document.getElementById('dayNote').value.trim();
+                if (settings.mode === 'daily') {
+                    const val = parseFloat(document.getElementById('dayAmount').value);
+                    const parsed = isNaN(val) ? settings.dailyAmount : val;
+                    if (Math.abs(parsed - Number(settings.dailyAmount)) > 0.001) {
+                        entry.type = 'custom';
+                        entry.amount = parsed;
+                    }
+                } else {
+                    const val = parseFloat(document.getElementById('dayKm').value);
+                    const parsed = isNaN(val) ? getDefaultDailyKm() : val;
+                    if (Math.abs(parsed - Number(getDefaultDailyKm())) > 0.01) {
+                        entry.type = 'custom';
+                        entry.km = parsed;
+                    }
+                }
+            }
+
+            recordedDays[dateKey] = entry;
+            saveData();
+            closeDayModal();
+            renderAll();
+            showToast(isDeclared ? 'Reisdag opgeslagen' : 'Reden opgeslagen');
+        }
+
+        function deleteDayFromModal() {
+            const dateKey = document.getElementById('dayModalDateKey').value;
+            delete recordedDays[dateKey];
+            saveData();
+            closeDayModal();
+            renderAll();
+            showToast('Dag gewist');
+        }
+
+        // =========================================
+        // Instellingen Modal
+        // =========================================
+        function setTempMode(mode) {
+            tempMode = mode;
+            document.getElementById('modeDailyBtn').classList.toggle('active', mode === 'daily');
+            document.getElementById('modeKmBtn').classList.toggle('active', mode === 'km');
+            document.getElementById('dailySettingsGroup').classList.toggle('hidden', mode !== 'daily');
+            document.getElementById('kmSettingsGroup').classList.toggle('hidden', mode !== 'km');
+        }
+
+        function renderWorkdayChips() {
+            const container = document.getElementById('workdaysChipsContainer');
+            container.innerHTML = '';
+            WORKDAY_OPTIONS.forEach(opt => {
+                const isActive = tempWorkdays.includes(opt.day);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `chip-btn ${isActive ? 'active-blue' : ''}`;
+                btn.textContent = opt.label;
+                btn.onclick = () => {
+                    if (tempWorkdays.includes(opt.day)) {
+                        tempWorkdays = tempWorkdays.filter(d => d !== opt.day);
+                    } else {
+                        tempWorkdays.push(opt.day);
+                    }
+                    renderWorkdayChips();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function openSettingsModal() {
+            tempMode = settings.mode;
+            tempWorkdays = [...settings.workdays];
+
+            document.getElementById('settingDailyAmount').value = settings.dailyAmount;
+            document.getElementById('settingSingleKm').value = settings.singleKm;
+            document.getElementById('settingRatePerKm').value = settings.ratePerKm;
+            document.getElementById('settingMaxKmPerDay').value = settings.maxKmPerDay || '';
+            document.getElementById('settingRoundTrip').checked = Boolean(settings.roundTrip);
+            document.getElementById('settingStartTime').value = settings.defaultStartTime || '07:30';
+            document.getElementById('settingEndTime').value = settings.defaultEndTime || '17:00';
+            document.getElementById('settingBreakMinutes').value = settings.defaultBreakMinutes ?? 60;
+            document.getElementById('settingApplyDefaultTimes').checked = settings.applyDefaultTimes !== false;
+
+            setTempMode(tempMode);
+            renderWorkdayChips();
+            document.getElementById('settingsModal').classList.add('open');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('open');
+        }
+
+        function saveSettings(event) {
+            event.preventDefault();
+            const dailyAmount = parseFloat(document.getElementById('settingDailyAmount').value);
+            const singleKm = parseFloat(document.getElementById('settingSingleKm').value);
+            const ratePerKm = parseFloat(document.getElementById('settingRatePerKm').value);
+            const maxKm = parseFloat(document.getElementById('settingMaxKmPerDay').value);
+            const breakMin = parseInt(document.getElementById('settingBreakMinutes').value, 10);
+
+            settings = {
+                mode: tempMode,
+                dailyAmount: isNaN(dailyAmount) ? 5.00 : dailyAmount,
+                singleKm: isNaN(singleKm) ? 25 : singleKm,
+                ratePerKm: isNaN(ratePerKm) ? 0.23 : ratePerKm,
+                maxKmPerDay: (isNaN(maxKm) || maxKm <= 0) ? null : maxKm,
+                roundTrip: document.getElementById('settingRoundTrip').checked,
+                workdays: [...tempWorkdays],
+                defaultStartTime: document.getElementById('settingStartTime').value || '07:30',
+                defaultEndTime: document.getElementById('settingEndTime').value || '17:00',
+                defaultBreakMinutes: isNaN(breakMin) ? 60 : Math.max(0, breakMin),
+                applyDefaultTimes: document.getElementById('settingApplyDefaultTimes').checked
+            };
+
+            saveData();
+            closeSettingsModal();
+            renderAll();
+            showToast('Instellingen opgeslagen');
+        }
+
+        function handleBackdropClick(event, modalId) {
+            if (event.target.id === modalId) {
+                document.getElementById(modalId).classList.remove('open');
+            }
+        }
+
+        // =========================================
+        // Export CSV (Nederlands Excel formaat)
+        // =========================================
+        function exportCSV() {
+            const entries = getMonthEntries();
+            if (entries.length === 0) {
+                showToast('Geen gegevens om te exporteren');
+                return;
+            }
+
+            const header = ['Datum', 'Status', 'Reden', 'Notitie', 'Begintijd', 'Eindtijd', 'Pauze (min)', 'Netto uren', 'Bedrag (EUR)'];
+            const rows = [header.join(';')];
+            let totalAmount = 0;
+            let totalNetMinutes = 0;
+            let travelDaysCount = 0;
+
+            entries.forEach(entry => {
+                const amount = getEntryAmount(entry);
+                const wt = getEntryWorktime(entry);
+                if (entry.type !== 'none') travelDaysCount++;
+                totalAmount += amount;
+                if (wt.hasHours) totalNetMinutes += wt.netMinutes;
+
+                const status = entry.type === 'none' ? 'Niet gedeclareerd' : 'Reisdag';
+                const reason = (entry.type === 'none' ? (entry.reason || '') : '').replace(/;/g, ',').replace(/"/g, '""');
+                const note = (entry.note || '').replace(/;/g, ',').replace(/"/g, '""');
+                const amountStr = amount.toFixed(2).replace('.', ',');
+                const netHoursStr = wt.hasHours ? formatHoursDecimal(wt.netMinutes) : '';
+
+                rows.push([
+                    formatDateNL(entry.dateKey),
+                    status,
+                    `"${reason}"`,
+                    `"${note}"`,
+                    wt.hasHours ? wt.startTime : '',
+                    wt.hasHours ? wt.endTime : '',
+                    wt.hasHours ? wt.breakMinutes : '',
+                    netHoursStr,
+                    amountStr
+                ].join(';'));
+            });
+
+            rows.push([
+                'Totaal',
+                `${travelDaysCount} reisdagen`,
+                '',
+                '',
+                '',
+                '',
+                '',
+                formatHoursDecimal(totalNetMinutes),
+                totalAmount.toFixed(2).replace('.', ',')
+            ].join(';'));
+            });
+
+            rows.push(['Totaal', `${travelDaysCount} reisdagen`, '', '', totalAmount.toFixed(2).replace('.', ',')].join(';'));
+
+            const csvContent = '\uFEFF' + rows.join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `reisdagen-${currentYear}-${pad(currentMonth + 1)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('CSV geëxporteerd');
+        }
+
+        // Escape-toets sluit open modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDayModal();
+                closeSettingsModal();
+            }
+        });
+
+        // Initialisatie
+        loadData();
+        renderAll();
+    </script>
+</body>
+</html>
