@@ -351,6 +351,7 @@
     .cal-cell.type-training { background: var(--warning-soft); border-color: #f4c69a; }
     .cal-cell.type-leave { background: var(--leave-soft); border-color: #c5c4f0; }
     .cal-cell.type-other { background: var(--other-soft); border-color: #a5f3fc; }
+    .cal-cell.type-unpaid { background: var(--gray-soft); border-color: #d1d1d6; }
 
     .cal-top {
       display: flex;
@@ -400,6 +401,7 @@
     .cal-cell.type-training .cal-status { color: var(--warning); }
     .cal-cell.type-leave .cal-status { color: var(--leave); }
     .cal-cell.type-other .cal-status { color: var(--other); }
+    .cal-cell.type-unpaid .cal-status { color: var(--muted); }
 
     .cal-hours {
       font-size: 10px;
@@ -566,6 +568,7 @@
     .badge.training { background: var(--warning-soft); color: var(--warning); }
     .badge.leave { background: var(--leave-soft); color: var(--leave); }
     .badge.other { background: var(--other-soft); color: var(--other); }
+    .badge.unpaid { background: var(--gray-soft); color: var(--muted); }
 
     .empty-state {
       text-align: center;
@@ -749,6 +752,10 @@
     .hours-preview.other {
       background: var(--other-soft);
       color: var(--other);
+    }
+    .hours-preview.unpaid {
+      background: var(--gray-soft);
+      color: var(--muted);
     }
 
     .hint { font-size: 11px; color: var(--muted); }
@@ -999,6 +1006,17 @@
             <button type="button" class="type-btn" data-type="sick">Ziek</button>
             <button type="button" class="type-btn" data-type="holiday">Feestdag</button>
           </div>
+        </div>
+
+        <div class="switch-row" id="holidayPaidRow" style="display:none;">
+          <div>
+            <div class="title">Doorbetaalde feestdag</div>
+            <div class="desc">Uit = telt als 0u 00m voor je weekdoel</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="dayHolidayPaid" checked />
+            <span class="slider"></span>
+          </label>
         </div>
 
         <div class="switch-row">
@@ -1387,13 +1405,29 @@
 
     function getEffectiveTimes(rawEntry) {
       const entry = normalizeEntry(rawEntry);
-      if (!entry) return { start: "", end: "", breakMin: 0, workMin: 0, leaveMin: 0, otherMin: 0, totalMin: 0, isNonWork: false };
+      if (!entry) return { start: "", end: "", breakMin: 0, workMin: 0, leaveMin: 0, otherMin: 0, totalMin: 0, isNonWork: false, unpaidHoliday: false };
 
       const isLeave = entry.type === "leave";
-      const isOther = entry.type === "sick" || entry.type === "holiday";
+      const isHoliday = entry.type === "holiday";
+      const isOther = entry.type === "sick" || isHoliday;
       const isNonWork = NON_WORK_TYPES.includes(entry.type);
+      const isUnpaidHoliday = isHoliday && entry.paidHoliday === false;
       const hasCustomTimes = Boolean(entry.start && entry.end);
       const extraLeaveMin = Math.round((Number(entry.extraLeaveHours) || 0) * 60);
+
+      if (isUnpaidHoliday && !hasCustomTimes) {
+        return {
+          start: "",
+          end: "",
+          breakMin: 0,
+          workMin: 0,
+          leaveMin: 0,
+          otherMin: 0,
+          totalMin: 0,
+          isNonWork: true,
+          unpaidHoliday: true
+        };
+      }
 
       if (isNonWork && !hasCustomTimes) {
         const stdHours = Number(state.settings.leaveDayHours) || 7.4;
@@ -1406,7 +1440,8 @@
           leaveMin: isLeave ? autoMin : 0,
           otherMin: isOther ? autoMin : 0,
           totalMin: autoMin,
-          isNonWork: true
+          isNonWork: true,
+          unpaidHoliday: false
         };
       }
 
@@ -1428,12 +1463,12 @@
       }
 
       if (isLeave) {
-        return { start, end, breakMin, workMin: 0, leaveMin: netMin, otherMin: 0, totalMin: netMin, isNonWork: true };
+        return { start, end, breakMin, workMin: 0, leaveMin: netMin, otherMin: 0, totalMin: netMin, isNonWork: true, unpaidHoliday: false };
       }
       if (isOther) {
-        return { start, end, breakMin, workMin: 0, leaveMin: 0, otherMin: netMin, totalMin: netMin, isNonWork: true };
+        return { start, end, breakMin, workMin: 0, leaveMin: 0, otherMin: netMin, totalMin: netMin, isNonWork: true, unpaidHoliday: isUnpaidHoliday };
       }
-      return { start, end, breakMin, workMin: netMin, leaveMin: extraLeaveMin, otherMin: 0, totalMin: netMin + extraLeaveMin, isNonWork: false };
+      return { start, end, breakMin, workMin: netMin, leaveMin: extraLeaveMin, otherMin: 0, totalMin: netMin + extraLeaveMin, isNonWork: false, unpaidHoliday: false };
     }
 
     function escapeHtml(str) {
@@ -1454,7 +1489,7 @@
         if (state.days[k]) continue;
 
         if (holidays[k]) {
-          state.days[k] = { type: "holiday", claimed: false, note: holidays[k] };
+          state.days[k] = { type: "holiday", paidHoliday: true, claimed: false, note: holidays[k] };
         } else {
           state.days[k] = {
             type: "office",
@@ -1578,7 +1613,8 @@
 
           if (entry) {
             const times = getEffectiveTimes(entry);
-            if (entry.type === "leave") cell.classList.add("type-leave");
+            if (times.unpaidHoliday) cell.classList.add("type-unpaid");
+            else if (entry.type === "leave") cell.classList.add("type-leave");
             else if (entry.type === "sick" || entry.type === "holiday") cell.classList.add("type-other");
             else if (entry.type === "home") cell.classList.add("type-home");
             else if (entry.type === "training") cell.classList.add("type-training");
@@ -1588,7 +1624,9 @@
             meta.className = "cal-meta";
             const labelText = entry.note ? escapeHtml(entry.note) : TYPE_LABELS[entry.type];
             let hoursText = "";
-            if (times.totalMin > 0) {
+            if (times.unpaidHoliday && times.totalMin === 0) {
+              hoursText = "0u 00m (onbetaald)";
+            } else if (times.totalMin > 0) {
               if (entry.type === "leave") hoursText = `${formatMinutes(times.leaveMin)} (verlof)`;
               else if (entry.type === "holiday") hoursText = `${formatMinutes(times.otherMin)} (feest)`;
               else if (entry.type === "sick") hoursText = `${formatMinutes(times.otherMin)} (ziek)`;
@@ -1724,8 +1762,9 @@
           const dateStr = new Date(y, m - 1, d).toLocaleDateString("nl-NL", {
             weekday: "short", day: "numeric", month: "short"
           });
-          const badgeClass = (entry.type === "sick" || entry.type === "holiday") ? "other" : entry.type;
-          const timeRange = times.start && times.end ? `${times.start}–${times.end}` : (times.isNonWork ? "Standaard dag" : "-");
+          const badgeClass = times.unpaidHoliday ? "unpaid" : ((entry.type === "sick" || entry.type === "holiday") ? "other" : entry.type);
+          const badgeLabel = times.unpaidHoliday ? "Feestdag (onbetaald)" : TYPE_LABELS[entry.type];
+          const timeRange = times.start && times.end ? `${times.start}–${times.end}` : (times.unpaidHoliday ? "Onbetaald" : (times.isNonWork ? "Standaard dag" : "-"));
           const breakStr = times.start && times.end ? `${times.breakMin}m` : "-";
           const kmCol = state.settings.mode === "km"
             ? `<td>${entry.claimed ? getDayKm(entry).toFixed(1).replace(".", ",") : "-"}</td>`
@@ -1733,7 +1772,7 @@
 
           tr.innerHTML = `
             <td>${dateStr}</td>
-            <td><span class="badge ${badgeClass}">${TYPE_LABELS[entry.type]}</span></td>
+            <td><span class="badge ${badgeClass}">${badgeLabel}</span></td>
             <td>${timeRange}</td>
             <td>${breakStr}</td>
             <td>${times.workMin > 0 ? formatMinutes(times.workMin) : "-"}</td>
@@ -1750,8 +1789,13 @@
 
     function updateDayPreview() {
       const isLeave = selectedType === "leave";
-      const isOther = selectedType === "sick" || selectedType === "holiday";
+      const isHoliday = selectedType === "holiday";
+      const isSick = selectedType === "sick";
+      const isOther = isSick || isHoliday;
       const isNonWork = NON_WORK_TYPES.includes(selectedType);
+      const isPaidHoliday = document.getElementById("dayHolidayPaid").checked;
+      const isUnpaid = isHoliday && !isPaidHoliday;
+
       const s = document.getElementById("dayStart").value;
       const e = document.getElementById("dayEnd").value;
       const b = Number(document.getElementById("dayBreak").value) || 0;
@@ -1763,16 +1807,23 @@
       const stdHours = Number(state.settings.leaveDayHours) || 7.4;
       document.getElementById("btnSetStandardDayHours").textContent = `Standaard (${String(stdHours).replace(".", ",")}u)`;
 
+      document.getElementById("holidayPaidRow").style.display = isHoliday ? "flex" : "none";
       el.classList.toggle("leave", isLeave);
-      el.classList.toggle("other", isOther);
+      el.classList.toggle("other", isOther && !isUnpaid);
+      el.classList.toggle("unpaid", isUnpaid);
       document.getElementById("partialLeaveWrap").style.display = isNonWork ? "none" : "flex";
+
+      if (isUnpaid && (sMin === null || eMin === null)) {
+        el.innerHTML = `<span>Feestdag: onbetaald</span><span>Verlof: 0u 00m</span><span>Totaal: 0u 00m</span>`;
+        return;
+      }
 
       if (isNonWork && (sMin === null || eMin === null)) {
         const autoMin = Math.round(stdHours * 60);
         if (isLeave) {
           el.innerHTML = `<span>Gewerkt: 0u 00m</span><span>Verlof: ${formatMinutes(autoMin)}</span><span>Totaal: ${formatMinutes(autoMin)}</span>`;
         } else {
-          const lbl = selectedType === "holiday" ? "Feestdag" : "Ziek";
+          const lbl = isHoliday ? "Feestdag" : "Ziek";
           el.innerHTML = `<span>${lbl}: ${formatMinutes(autoMin)}</span><span>Verlof: 0u 00m</span><span>Totaal: ${formatMinutes(autoMin)}</span>`;
         }
         return;
@@ -1782,7 +1833,7 @@
       if (isLeave) {
         el.innerHTML = `<span>Gewerkt: 0u 00m</span><span>Verlof: ${formatMinutes(net)}</span><span>Totaal: ${formatMinutes(net)}</span>`;
       } else if (isOther) {
-        const lbl = selectedType === "holiday" ? "Feestdag" : "Ziek";
+        const lbl = isHoliday ? "Feestdag" : "Ziek";
         el.innerHTML = `<span>${lbl}: ${formatMinutes(net)}</span><span>Verlof: 0u 00m</span><span>Totaal: ${formatMinutes(net)}</span>`;
       } else {
         el.innerHTML = `<span>Gewerkt: ${formatMinutes(net)}</span><span>Verlof: ${formatMinutes(extraLeaveMin)}</span><span>Totaal: ${formatMinutes(net + extraLeaveMin)}</span>`;
@@ -1805,6 +1856,9 @@
       if (autoAdjustDefaults) {
         const isNonWork = NON_WORK_TYPES.includes(type);
         document.getElementById("dayClaimed").checked = (type === "office");
+        if (type === "holiday") {
+          document.getElementById("dayHolidayPaid").checked = true;
+        }
         syncClaimFieldsUI();
 
         if (isNonWork) {
@@ -1840,6 +1894,7 @@
 
       if (existing) {
         document.getElementById("dayClaimed").checked = Boolean(existing.claimed);
+        document.getElementById("dayHolidayPaid").checked = existing.paidHoliday !== false;
         document.getElementById("dayAmount").value = existing.amount ?? "";
         document.getElementById("dayKm").value = existing.km ?? "";
         document.getElementById("dayStart").value = existing.start || "";
@@ -1849,6 +1904,7 @@
         document.getElementById("dayNote").value = existing.note || "";
         selectDayType(existing.type, false);
       } else {
+        document.getElementById("dayHolidayPaid").checked = true;
         document.getElementById("dayAmount").value = "";
         document.getElementById("dayKm").value = "";
         document.getElementById("dayExtraLeave").value = "";
@@ -1884,6 +1940,7 @@
       btn.addEventListener("click", () => selectDayType(btn.dataset.type, true));
     });
 
+    document.getElementById("dayHolidayPaid").addEventListener("change", updateDayPreview);
     document.getElementById("dayClaimed").addEventListener("change", syncClaimFieldsUI);
     ["dayStart", "dayEnd", "dayBreak", "dayExtraLeave"].forEach((id) => {
       document.getElementById(id).addEventListener("input", updateDayPreview);
@@ -1895,6 +1952,9 @@
         type: selectedType,
         claimed: document.getElementById("dayClaimed").checked
       };
+      if (selectedType === "holiday") {
+        obj.paidHoliday = document.getElementById("dayHolidayPaid").checked;
+      }
       const amountVal = document.getElementById("dayAmount").value.trim();
       const kmVal = document.getElementById("dayKm").value.trim();
       const startVal = document.getElementById("dayStart").value;
@@ -2062,7 +2122,7 @@
 
     document.getElementById("btnExportCsv").addEventListener("click", () => {
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      const rows = [["Datum", "Dagtype", "Reisdag", "Begintijd", "Eindtijd", "Pauze (min)", "Gewerkt (uur)", "Verlof (uur)", "Feest/Ziek (uur)", "Km", "Vergoeding (EUR)", "Notitie"]];
+      const rows = [["Datum", "Dagtype", "Doorbetaald", "Reisdag", "Begintijd", "Eindtijd", "Pauze (min)", "Gewerkt (uur)", "Verlof (uur)", "Feest/Ziek (uur)", "Km", "Vergoeding (EUR)", "Notitie"]];
       for (let d = 1; d <= daysInMonth; d++) {
         const key = dateKeyOf(currentYear, currentMonth, d);
         const entry = normalizeEntry(state.days[key]);
@@ -2070,9 +2130,11 @@
         const times = getEffectiveTimes(entry);
         const km = entry.claimed && state.settings.mode === "km" ? getDayKm(entry).toFixed(1).replace(".", ",") : "";
         const amt = entry.claimed ? getDayAmount(entry).toFixed(2).replace(".", ",") : "0,00";
+        const paidCol = entry.type === "holiday" ? (entry.paidHoliday === false ? "Nee" : "Ja") : "N.v.t.";
         rows.push([
           key,
           TYPE_LABELS[entry.type],
+          paidCol,
           entry.claimed ? "Ja" : "Nee",
           times.start || "",
           times.end || "",
