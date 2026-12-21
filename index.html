@@ -43,6 +43,70 @@
       padding-bottom: 84px;
     }
 
+    /* Login Overlay */
+    #authScreen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .auth-card h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .auth-card p { font-size: 13px; color: var(--muted); }
+
+    .google-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #d2d2d7;
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .google-btn:hover { background: #fafafa; }
+
+    #authError {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
     .container {
       max-width: 1020px;
       margin: 0 auto;
@@ -59,16 +123,8 @@
       margin-bottom: 14px;
     }
 
-    .brand h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-
-    .brand p {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+    .brand p { font-size: 12px; color: var(--muted); }
 
     .header-actions {
       display: flex;
@@ -98,31 +154,14 @@
     button:active { transform: scale(0.97); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    button.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     button.primary:hover { background: var(--primary-hover); }
 
-    button.soft {
-      background: var(--primary-soft);
-      border-color: transparent;
-      color: var(--primary);
-      font-weight: 600;
-    }
+    button.soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); font-weight: 600; }
     button.soft:hover { background: #dcebfb; }
 
-    button.danger {
-      color: var(--danger);
-      border-color: #f3c2c7;
-      background: #fff5f6;
-    }
-
-    button.icon-btn {
-      padding: 9px;
-      border-radius: 10px;
-    }
+    button.danger { color: var(--danger); border-color: #f3c2c7; background: #fff5f6; }
+    button.icon-btn { padding: 9px; border-radius: 10px; }
 
     button.chip-btn {
       padding: 4px 10px;
@@ -159,11 +198,7 @@
       box-shadow: var(--shadow);
     }
 
-    .month-title {
-      font-size: 16px;
-      font-weight: 600;
-      text-transform: capitalize;
-    }
+    .month-title { font-size: 16px; font-weight: 600; text-transform: capitalize; }
 
     /* iOS Segmented Control */
     .segmented {
@@ -208,28 +243,11 @@
       box-shadow: var(--shadow);
     }
 
-    .kpi-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      margin-bottom: 4px;
-    }
-
-    .kpi-value {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 4px; }
+    .kpi-value { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
     .kpi-value.pos { color: var(--success); }
     .kpi-value.neg { color: var(--warning); }
-
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* Card */
     .card {
@@ -241,40 +259,13 @@
       margin-bottom: 14px;
     }
 
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .card-title { font-size: 16px; font-weight: 600; }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 600;
-    }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
 
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .dot.office { background: var(--primary); }
     .dot.home { background: #64748b; }
     .dot.training { background: var(--warning); }
@@ -295,37 +286,11 @@
       grid-template-columns: 34px repeat(7, 1fr);
     }
 
-    .cal-weekdays {
-      margin-bottom: 6px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
+    .cal-weekdays { margin-bottom: 6px; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .cal-rows { display: flex; flex-direction: column; gap: 6px; }
 
-    .cal-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .cal-row.current-week {
-      background: rgba(0, 113, 227, 0.035);
-      border-radius: 14px;
-      padding: 3px;
-      margin: -3px;
-    }
-
-    .week-num-cell {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      user-select: none;
-    }
+    .cal-row.current-week { background: rgba(0, 113, 227, 0.035); border-radius: 14px; padding: 3px; margin: -3px; }
+    .week-num-cell { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--muted); user-select: none; }
 
     .cal-cell {
       min-height: 86px;
@@ -354,17 +319,8 @@
     .cal-cell.type-other { background: var(--other-soft); border-color: #a5f3fc; }
     .cal-cell.type-unpaid { background: var(--gray-soft); border-color: #d1d1d6; }
 
-    .cal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 3px;
-    }
-
-    .day-num {
-      font-size: 13px;
-      font-weight: 700;
-    }
+    .cal-top { display: flex; align-items: center; justify-content: space-between; gap: 3px; }
+    .day-num { font-size: 13px; font-weight: 700; }
 
     .holiday-pill {
       font-size: 9px;
@@ -379,24 +335,8 @@
       white-space: nowrap;
     }
 
-    .cal-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-top: 6px;
-    }
-
-    .cal-status {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--primary);
-      line-height: 1.2;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      word-break: break-word;
-    }
+    .cal-meta { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+    .cal-status { font-size: 11px; font-weight: 600; color: var(--primary); line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
 
     .cal-cell.type-home .cal-status { color: #334155; }
     .cal-cell.type-training .cal-status { color: var(--warning); }
@@ -404,172 +344,48 @@
     .cal-cell.type-other .cal-status { color: var(--other); }
     .cal-cell.type-unpaid .cal-status { color: var(--muted); }
 
-    .cal-hours {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .cal-extra-km {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--warning);
-    }
+    .cal-hours { font-size: 10px; font-weight: 600; color: var(--muted); }
+    .cal-extra-km { font-size: 9px; font-weight: 700; color: var(--warning); }
 
     /* Weekly Overview Grid */
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 10px;
-    }
+    .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .week-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fafafa; display: flex; flex-direction: column; gap: 8px; }
+    .week-card.is-current { border-color: #9ec5f0; background: #f8fbff; }
+    .week-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; }
+    .week-card-range { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .week-hours-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .week-hours-main { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 
-    .week-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: #fafafa;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .week-card.is-current {
-      border-color: #9ec5f0;
-      background: #f8fbff;
-    }
-
-    .week-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .week-card-range {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .week-hours-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .week-hours-main {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .week-diff {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .week-diff { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
     .week-diff.ok { background: var(--success-soft); color: var(--success); }
     .week-diff.short { background: var(--warning-soft); color: var(--warning); }
     .week-diff.zero { background: var(--gray-soft); color: var(--muted); }
 
-    .progress-bar {
-      width: 100%;
-      height: 6px;
-      background: #e5e5ea;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-    }
-
+    .progress-bar { width: 100%; height: 6px; background: #e5e5ea; border-radius: 999px; overflow: hidden; display: flex; }
     .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
     .progress-fill.leave { background: var(--leave); }
     .progress-fill.other { background: var(--other); }
     .progress-fill.done { background: var(--success); }
 
-    .week-breakdown {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
+    .week-breakdown { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
     .week-breakdown .tag-leave { color: var(--leave); font-weight: 600; }
     .week-breakdown .tag-other { color: var(--other); font-weight: 600; }
 
-    .week-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .week-actions button {
-      flex: 1;
-      font-size: 12px;
-      padding: 7px 10px;
-    }
+    .week-actions { display: flex; gap: 6px; margin-top: 2px; }
+    .week-actions button { flex: 1; font-size: 12px; padding: 7px 10px; }
 
     /* Table & Filters */
-    .filter-tabs {
-      display: inline-flex;
-      background: var(--gray-soft);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .filter-tabs button {
-      border: none;
-      background: transparent;
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-      color: var(--muted);
-    }
-
-    .filter-tabs button.active {
-      background: #fff;
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
+    .filter-tabs { display: inline-flex; background: var(--gray-soft); border-radius: 10px; padding: 3px; gap: 2px; }
+    .filter-tabs button { border: none; background: transparent; padding: 6px 10px; font-size: 12px; border-radius: 8px; color: var(--muted); }
+    .filter-tabs button.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
 
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      background: #fafafa;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: 11px; font-weight: 600; color: var(--muted); background: #fafafa; text-transform: uppercase; letter-spacing: 0.02em; }
     td.wrap { white-space: normal; min-width: 150px; }
 
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .badge.office { background: var(--primary-soft); color: var(--primary); }
     .badge.home { background: var(--home-soft); color: #334155; }
     .badge.training { background: var(--warning-soft); color: var(--warning); }
@@ -577,14 +393,8 @@
     .badge.other { background: var(--other-soft); color: var(--other); }
     .badge.unpaid { background: var(--gray-soft); color: var(--muted); }
 
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px;
-      font-size: 13px;
-    }
+    .empty-state { text-align: center; color: var(--muted); padding: 24px; font-size: 13px; }
 
-    /* Views */
     .view-panel { display: none; }
     .view-panel.active { display: block; }
 
@@ -614,61 +424,14 @@
       border: 1px solid var(--border);
     }
 
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 16px;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: #fff;
-      z-index: 2;
-    }
-
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 2; }
     .modal-header h2 { font-size: 16px; font-weight: 600; }
+    .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); background: #fafafa; border-radius: 0 0 18px 18px; position: sticky; bottom: 0; }
 
-    .modal-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      background: #fafafa;
-      border-radius: 0 0 18px 18px;
-      position: sticky;
-      bottom: 0;
-    }
-
-    .type-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .type-btn {
-      padding: 9px 6px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-    }
-
-    .type-btn.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: #fff;
-    }
+    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .type-btn { padding: 9px 6px; font-size: 12px; font-weight: 600; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--text); }
+    .type-btn.active { background: var(--text); border-color: var(--text); color: #fff; }
 
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -696,92 +459,26 @@
       box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
     }
 
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      background: var(--gray-soft);
-      border-radius: 12px;
-      gap: 10px;
-    }
-
+    .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--gray-soft); border-radius: 12px; gap: 10px; }
     .switch-row .title { font-size: 14px; font-weight: 600; }
     .switch-row .desc { font-size: 12px; color: var(--muted); }
 
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 26px;
-      flex-shrink: 0;
-    }
+    .switch { position: relative; display: inline-block; width: 44px; height: 26px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: #c7c7cc;
-      border-radius: 999px;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-    .slider:before {
-      content: "";
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      left: 2px;
-      top: 2px;
-      background: #fff;
-      border-radius: 50%;
-      transition: 0.2s;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    }
+    .slider { position: absolute; inset: 0; background: #c7c7cc; border-radius: 999px; transition: 0.2s; cursor: pointer; }
+    .slider:before { content: ""; position: absolute; width: 22px; height: 22px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
     .switch input:checked + .slider { background: var(--primary); }
     .switch input:checked + .slider:before { transform: translateX(18px); }
 
-    .hours-preview {
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .hours-preview { background: var(--primary-soft); color: var(--primary); padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .hours-preview.leave { background: var(--leave-soft); color: var(--leave); }
     .hours-preview.other { background: var(--other-soft); color: var(--other); }
     .hours-preview.unpaid { background: var(--gray-soft); color: var(--muted); }
 
-    .route-box {
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .route-box { background: #fafafa; border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .route-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .route-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .maps-link {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .maps-link { font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
     .maps-link:hover { text-decoration: underline; }
 
     .hint { font-size: 11px; color: var(--muted); }
@@ -801,7 +498,6 @@
       gap: 8px;
     }
 
-    /* Cloud Badge & Toast */
     #cloudBadge {
       position: fixed;
       bottom: 12px;
@@ -834,13 +530,8 @@
       z-index: 1200;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Mobiel optimalisatie */
     @media (max-width: 720px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .kpi-value { font-size: 19px; }
@@ -861,7 +552,7 @@
     }
 
     @media print {
-      header .header-actions, .month-bar button, .segmented, .filter-tabs, #cloudBadge, #toast, .week-actions {
+      header .header-actions, .month-bar button, .segmented, .filter-tabs, #cloudBadge, #toast, .week-actions, #authScreen {
         display: none !important;
       }
       .view-panel { display: block !important; }
@@ -872,7 +563,31 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- Google Login Scherm -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="auth-icon">
+        <svg viewBox="0 0 24 24" style="width:28px;height:28px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div>
+        <h1>Reisdagen & Uren</h1>
+        <p>Log in met je Google-account om je persoonlijke gegevens te bekijken en synchroniseren.</p>
+      </div>
+      <button type="button" id="btnGoogleLogin" class="google-btn">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:none;">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        Inloggen met Google
+      </button>
+      <div id="authError"></div>
+    </div>
+  </div>
+
+  <!-- Hoofdapp -->
+  <div class="container" id="appRoot" style="display:none;">
     <header>
       <div class="brand">
         <h1>Reisdagen & Uren</h1>
@@ -934,14 +649,12 @@
       </div>
     </div>
 
-    <!-- iOS Segmented Control -->
     <div class="segmented" id="viewTabs" role="tablist">
       <button type="button" data-view="calendar" class="active">Kalender</button>
       <button type="button" data-view="weeks">Weken</button>
       <button type="button" data-view="overview">Overzicht</button>
     </div>
 
-    <!-- Tab 1: Kalender -->
     <div id="viewCalendar" class="view-panel active">
       <section class="card">
         <div class="card-header">
@@ -960,7 +673,6 @@
       </section>
     </div>
 
-    <!-- Tab 2: Weken -->
     <div id="viewWeeks" class="view-panel">
       <section class="card">
         <div class="card-header">
@@ -973,7 +685,6 @@
       </section>
     </div>
 
-    <!-- Tab 3: Overzicht -->
     <div id="viewOverview" class="view-panel">
       <section class="card">
         <div class="card-header">
@@ -1069,7 +780,6 @@
           </div>
         </div>
 
-        <!-- Extra kilometers / zakelijke rit -->
         <div class="section-divider"><span>Extra kilometers / zakelijke rit</span></div>
         <div class="route-box">
           <div class="field-row">
@@ -1256,6 +966,15 @@
           <button type="button" id="btnImportJson">Importeer JSON</button>
           <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" />
         </div>
+
+        <div class="section-divider"><span>Account</span></div>
+        <div class="switch-row">
+          <div>
+            <div class="title" id="loggedInEmail" style="font-size:13px;">Niet ingelogd</div>
+            <div class="desc" style="font-size:11px;">Alleen jouw Google-account heeft toegang</div>
+          </div>
+          <button type="button" id="btnLogout" class="danger" style="padding:7px 12px;font-size:12px;">Uitloggen</button>
+        </div>
       </div>
       <div class="modal-footer">
         <span class="hint">Wordt direct gesynchroniseerd</span>
@@ -1267,7 +986,7 @@
     </div>
   </div>
 
-  <div id="cloudBadge">Cloud: verbinden...</div>
+  <div id="cloudBadge" style="display:none;">Cloud: verbinden...</div>
   <div id="toast">Opgeslagen</div>
 
   <script>
@@ -1340,13 +1059,8 @@
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
         const days = {};
-        Object.keys(parsed.days || {}).forEach((k) => {
-          days[k] = normalizeEntry(parsed.days[k]);
-        });
-        return {
-          settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
-          days
-        };
+        Object.keys(parsed.days || {}).forEach((k) => { days[k] = normalizeEntry(parsed.days[k]); });
+        return { settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}), days };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
@@ -1354,9 +1068,7 @@
 
     function saveState(toastMsg) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (window.__pushReisdagenToCloud) {
-        window.__pushReisdagenToCloud(state);
-      }
+      if (window.__pushReisdagenToCloud) window.__pushReisdagenToCloud(state);
       render();
       if (toastMsg) showToast(toastMsg);
     }
@@ -1364,13 +1076,8 @@
     window.__applyCloudState = function(cloudData) {
       if (!cloudData || !cloudData.settings) return;
       const days = {};
-      Object.keys(cloudData.days || {}).forEach((k) => {
-        days[k] = normalizeEntry(cloudData.days[k]);
-      });
-      state = {
-        settings: Object.assign({}, DEFAULT_STATE.settings, cloudData.settings || {}),
-        days
-      };
+      Object.keys(cloudData.days || {}).forEach((k) => { days[k] = normalizeEntry(cloudData.days[k]); });
+      state = { settings: Object.assign({}, DEFAULT_STATE.settings, cloudData.settings || {}), days };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       render();
     };
@@ -1378,10 +1085,7 @@
     const eur = (n) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(n || 0);
     const pad = (n) => String(n).padStart(2, "0");
     const dateKeyOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
-    const todayKey = () => {
-      const now = new Date();
-      return dateKeyOf(now.getFullYear(), now.getMonth(), now.getDate());
-    };
+    const todayKey = () => { const now = new Date(); return dateKeyOf(now.getFullYear(), now.getMonth(), now.getDate()); };
 
     function getDutchHolidays(year) {
       const map = {};
@@ -1451,20 +1155,16 @@
       const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
       const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
       const weekYear = d.getUTCFullYear();
-
       const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
       const jsDay = monday.getDay() || 7;
       monday.setDate(monday.getDate() - (jsDay - 1));
       const sunday = new Date(monday);
       sunday.setDate(monday.getDate() + 6);
-
       return { week, weekYear, key: `${weekYear}-W${pad(week)}`, monday, sunday };
     }
 
     function getDayKm(entry) {
-      if (entry && entry.km !== undefined && entry.km !== "" && entry.km !== null) {
-        return Number(entry.km) || 0;
-      }
+      if (entry && entry.km !== undefined && entry.km !== "" && entry.km !== null) return Number(entry.km) || 0;
       let base = Number(state.settings.oneWayKm) || 0;
       if (state.settings.roundTrip) base *= 2;
       const max = Number(state.settings.maxKm);
@@ -1472,10 +1172,7 @@
       return base;
     }
 
-    function getDayExtraKm(entry) {
-      if (!entry) return 0;
-      return Number(entry.extraKm) || 0;
-    }
+    function getDayExtraKm(entry) { return entry ? (Number(entry.extraKm) || 0) : 0; }
 
     function getDayAmount(entry) {
       if (!entry) return 0;
@@ -1494,7 +1191,6 @@
     function getEffectiveTimes(rawEntry) {
       const entry = normalizeEntry(rawEntry);
       if (!entry) return { start: "", end: "", breakMin: 0, workMin: 0, leaveMin: 0, otherMin: 0, totalMin: 0, isNonWork: false, unpaidHoliday: false };
-
       const isLeave = entry.type === "leave";
       const isHoliday = entry.type === "holiday";
       const isOther = entry.type === "sick" || isHoliday;
@@ -1504,33 +1200,13 @@
       const extraLeaveMin = Math.round((Number(entry.extraLeaveHours) || 0) * 60);
 
       if (isUnpaidHoliday && !hasCustomTimes) {
-        return {
-          start: "",
-          end: "",
-          breakMin: 0,
-          workMin: 0,
-          leaveMin: 0,
-          otherMin: 0,
-          totalMin: 0,
-          isNonWork: true,
-          unpaidHoliday: true
-        };
+        return { start: "", end: "", breakMin: 0, workMin: 0, leaveMin: 0, otherMin: 0, totalMin: 0, isNonWork: true, unpaidHoliday: true };
       }
 
       if (isNonWork && !hasCustomTimes) {
         const stdHours = Number(state.settings.leaveDayHours) || 7.4;
         const autoMin = Math.round(stdHours * 60);
-        return {
-          start: "",
-          end: "",
-          breakMin: 0,
-          workMin: 0,
-          leaveMin: isLeave ? autoMin : 0,
-          otherMin: isOther ? autoMin : 0,
-          totalMin: autoMin,
-          isNonWork: true,
-          unpaidHoliday: false
-        };
+        return { start: "", end: "", breakMin: 0, workMin: 0, leaveMin: isLeave ? autoMin : 0, otherMin: isOther ? autoMin : 0, totalMin: autoMin, isNonWork: true, unpaidHoliday: false };
       }
 
       const useFallback = !isNonWork && state.settings.applyDefaultTimes;
@@ -1539,35 +1215,22 @@
       const breakMin =
         entry.breakMin !== undefined && entry.breakMin !== "" && entry.breakMin !== null
           ? Number(entry.breakMin)
-          : useFallback
-            ? Number(state.settings.defaultBreak) || 0
-            : 0;
+          : useFallback ? Number(state.settings.defaultBreak) || 0 : 0;
 
       const sMin = parseMinutes(start);
       const eMin = parseMinutes(end);
       let netMin = 0;
-      if (sMin !== null && eMin !== null && eMin > sMin) {
-        netMin = Math.max(0, (eMin - sMin) - (breakMin || 0));
-      }
+      if (sMin !== null && eMin !== null && eMin > sMin) netMin = Math.max(0, (eMin - sMin) - (breakMin || 0));
 
-      if (isLeave) {
-        return { start, end, breakMin, workMin: 0, leaveMin: netMin, otherMin: 0, totalMin: netMin, isNonWork: true, unpaidHoliday: false };
-      }
-      if (isOther) {
-        return { start, end, breakMin, workMin: 0, leaveMin: 0, otherMin: netMin, totalMin: netMin, isNonWork: true, unpaidHoliday: isUnpaidHoliday };
-      }
+      if (isLeave) return { start, end, breakMin, workMin: 0, leaveMin: netMin, otherMin: 0, totalMin: netMin, isNonWork: true, unpaidHoliday: false };
+      if (isOther) return { start, end, breakMin, workMin: 0, leaveMin: 0, otherMin: netMin, totalMin: netMin, isNonWork: true, unpaidHoliday: isUnpaidHoliday };
       return { start, end, breakMin, workMin: netMin, leaveMin: extraLeaveMin, otherMin: 0, totalMin: netMin + extraLeaveMin, isNonWork: false, unpaidHoliday: false };
     }
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    // Gratis adres naar coördinaten (OpenStreetMap Nominatim) + echte autoroute (OSRM)
     async function geocodeAddress(query) {
       const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=nl,be,de&q=${encodeURIComponent(query)}`;
       const res = await fetch(url, { headers: { "Accept-Language": "nl" } });
@@ -1614,25 +1277,12 @@
         d.setDate(mondayDate.getDate() + i);
         const k = dateKeyOf(d.getFullYear(), d.getMonth(), d.getDate());
         if (state.days[k]) continue;
-
-        if (holidays[k]) {
-          state.days[k] = { type: "holiday", paidHoliday: true, claimed: false, note: holidays[k] };
-        } else {
-          state.days[k] = {
-            type: "office",
-            claimed: true,
-            start: state.settings.defaultStart,
-            end: state.settings.defaultEnd,
-            breakMin: state.settings.defaultBreak
-          };
-        }
+        if (holidays[k]) state.days[k] = { type: "holiday", paidHoliday: true, claimed: false, note: holidays[k] };
+        else state.days[k] = { type: "office", claimed: true, start: state.settings.defaultStart, end: state.settings.defaultEnd, breakMin: state.settings.defaultBreak };
         added++;
       }
-      if (added > 0) {
-        saveState(`${added} werkdag(en) ingevuld`);
-      } else {
-        showToast("Alle werkdagen in deze week zijn al ingevuld");
-      }
+      if (added > 0) saveState(`${added} werkdag(en) ingevuld`);
+      else showToast("Alle werkdagen in deze week zijn al ingevuld");
     }
 
     function computeWeeksForMonth(daysInMonth) {
@@ -1640,39 +1290,24 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const dt = new Date(currentYear, currentMonth, d);
         const info = getISOWeekInfo(dt);
-        if (!weeksMap.has(info.key)) {
-          weeksMap.set(info.key, Object.assign({}, info, { workMin: 0, leaveMin: 0, otherMin: 0, totalMin: 0 }));
-        }
+        if (!weeksMap.has(info.key)) weeksMap.set(info.key, Object.assign({}, info, { workMin: 0, leaveMin: 0, otherMin: 0, totalMin: 0 }));
       }
       weeksMap.forEach((w) => {
-        let wSum = 0;
-        let lSum = 0;
-        let oSum = 0;
+        let wSum = 0, lSum = 0, oSum = 0;
         const cur = new Date(w.monday);
         for (let i = 0; i < 7; i++) {
           const k = dateKeyOf(cur.getFullYear(), cur.getMonth(), cur.getDate());
           const entry = state.days[k];
-          if (entry) {
-            const t = getEffectiveTimes(entry);
-            wSum += t.workMin;
-            lSum += t.leaveMin;
-            oSum += t.otherMin;
-          }
+          if (entry) { const t = getEffectiveTimes(entry); wSum += t.workMin; lSum += t.leaveMin; oSum += t.otherMin; }
           cur.setDate(cur.getDate() + 1);
         }
-        w.workMin = wSum;
-        w.leaveMin = lSum;
-        w.otherMin = oSum;
-        w.totalMin = wSum + lSum + oSum;
+        w.workMin = wSum; w.leaveMin = lSum; w.otherMin = oSum; w.totalMin = wSum + lSum + oSum;
       });
       return weeksMap;
     }
 
     function render() {
-      const monthName = new Date(currentYear, currentMonth, 1).toLocaleDateString("nl-NL", {
-        month: "long",
-        year: "numeric"
-      });
+      const monthName = new Date(currentYear, currentMonth, 1).toLocaleDateString("nl-NL", { month: "long", year: "numeric" });
       document.getElementById("monthLabel").textContent = monthName;
 
       const showWeekends = Boolean(state.settings.showWeekends);
@@ -1694,7 +1329,6 @@
       weeksMap.forEach((w) => {
         const row = document.createElement("div");
         row.className = "cal-row" + (showWeekends ? " show-weekends" : "") + (w.key === currentWeekKey ? " current-week" : "");
-
         const wkCell = document.createElement("div");
         wkCell.className = "week-num-cell";
         wkCell.textContent = `W${w.week}`;
@@ -1704,9 +1338,7 @@
         for (let i = 0; i < dayCount; i++) {
           const dt = new Date(w.monday);
           dt.setDate(w.monday.getDate() + i);
-          const inMonth = dt.getMonth() === currentMonth && dt.getFullYear() === currentYear;
-
-          if (!inMonth) {
+          if (dt.getMonth() !== currentMonth || dt.getFullYear() !== currentYear) {
             const empty = document.createElement("div");
             empty.className = "cal-cell empty";
             row.appendChild(empty);
@@ -1715,12 +1347,10 @@
 
           const key = dateKeyOf(dt.getFullYear(), dt.getMonth(), dt.getDate());
           const entry = normalizeEntry(state.days[key]);
-          const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
           const holidayName = holidays[key];
-
           const cell = document.createElement("div");
           cell.className = "cal-cell";
-          if (isWeekend) cell.classList.add("weekend");
+          if (dt.getDay() === 0 || dt.getDay() === 6) cell.classList.add("weekend");
           if (key === tKey) cell.classList.add("today");
 
           const top = document.createElement("div");
@@ -1729,7 +1359,6 @@
           num.className = "day-num";
           num.textContent = dt.getDate();
           top.appendChild(num);
-
           if (holidayName && !entry) {
             const pill = document.createElement("span");
             pill.className = "holiday-pill";
@@ -1752,9 +1381,8 @@
             meta.className = "cal-meta";
             const labelText = entry.note ? escapeHtml(entry.note) : TYPE_LABELS[entry.type];
             let hoursText = "";
-            if (times.unpaidHoliday && times.totalMin === 0) {
-              hoursText = "0u 00m (onbetaald)";
-            } else if (times.totalMin > 0) {
+            if (times.unpaidHoliday && times.totalMin === 0) hoursText = "0u 00m (onbetaald)";
+            else if (times.totalMin > 0) {
               if (entry.type === "leave") hoursText = `${formatMinutes(times.leaveMin)} (verlof)`;
               else if (entry.type === "holiday") hoursText = `${formatMinutes(times.otherMin)} (feest)`;
               else if (entry.type === "sick") hoursText = `${formatMinutes(times.otherMin)} (ziek)`;
@@ -1769,16 +1397,10 @@
           cell.addEventListener("click", () => openDayModal(key, holidayName));
           row.appendChild(cell);
         }
-
         rowsContainer.appendChild(row);
       });
 
-      let totalClaimed = 0;
-      let totalAmount = 0;
-      let totalExtraKm = 0;
-      let totalWorkMin = 0;
-      let totalLeaveMin = 0;
-      let totalOtherMin = 0;
+      let totalClaimed = 0, totalAmount = 0, totalExtraKm = 0, totalWorkMin = 0, totalLeaveMin = 0, totalOtherMin = 0;
       const tableRows = [];
 
       for (let d = 1; d <= daysInMonth; d++) {
@@ -1786,11 +1408,8 @@
         const entry = normalizeEntry(state.days[key]);
         if (!entry) continue;
         const times = getEffectiveTimes(entry);
-        totalWorkMin += times.workMin;
-        totalLeaveMin += times.leaveMin;
-        totalOtherMin += times.otherMin;
-        totalExtraKm += getDayExtraKm(entry);
-        totalAmount += getDayAmount(entry);
+        totalWorkMin += times.workMin; totalLeaveMin += times.leaveMin; totalOtherMin += times.otherMin;
+        totalExtraKm += getDayExtraKm(entry); totalAmount += getDayAmount(entry);
         if (entry.claimed) totalClaimed++;
         if (currentFilter === "all" || (currentFilter === "travel" && (entry.claimed || getDayExtraKm(entry) > 0))) {
           tableRows.push({ key, entry, times });
@@ -1799,25 +1418,14 @@
 
       const targetHours = Number(state.settings.weeklyTargetHours) || 37;
       const targetMin = targetHours * 60;
-      let balanceMin = 0;
-      let activeWeeks = 0;
-      weeksMap.forEach((w) => {
-        if (w.totalMin > 0) {
-          balanceMin += (w.totalMin - targetMin);
-          activeWeeks++;
-        }
-      });
+      let balanceMin = 0, activeWeeks = 0;
+      weeksMap.forEach((w) => { if (w.totalMin > 0) { balanceMin += (w.totalMin - targetMin); activeWeeks++; } });
 
       document.getElementById("kpiDays").textContent = totalClaimed;
-      document.getElementById("kpiDaysSub").textContent = state.settings.mode === "day"
-        ? `${eur(state.settings.dailyRate)} per reisdag`
-        : `${eur(state.settings.kmRate)} per km`;
+      document.getElementById("kpiDaysSub").textContent = state.settings.mode === "day" ? `${eur(state.settings.dailyRate)} per reisdag` : `${eur(state.settings.kmRate)} per km`;
       document.getElementById("kpiTotal").textContent = eur(totalAmount);
-      document.getElementById("kpiTotalSub").textContent = totalExtraKm > 0
-        ? `Incl. ${totalExtraKm.toFixed(1).replace(".", ",")} extra km`
-        : "Deze maand";
+      document.getElementById("kpiTotalSub").textContent = totalExtraKm > 0 ? `Incl. ${totalExtraKm.toFixed(1).replace(".", ",")} extra km` : "Deze maand";
       document.getElementById("kpiHours").textContent = formatMinutes(totalWorkMin);
-
       const subParts = [`Verlof: ${formatMinutes(totalLeaveMin)}`];
       if (totalOtherMin > 0) subParts.push(`Feest/Ziek: ${formatMinutes(totalOtherMin)}`);
       document.getElementById("kpiLeaveSub").textContent = subParts.join(" · ");
@@ -1825,10 +1433,7 @@
       const balEl = document.getElementById("kpiBalance");
       balEl.textContent = activeWeeks > 0 ? formatMinutes(balanceMin, true) : "0u 00m";
       balEl.className = "kpi-value" + (activeWeeks === 0 ? "" : (balanceMin >= 0 ? " pos" : " neg"));
-      document.getElementById("kpiBalanceSub").textContent = activeWeeks > 0
-        ? `Over ${activeWeeks} actieve week/weken`
-        : `Doel: ${targetHours}u p/w`;
-
+      document.getElementById("kpiBalanceSub").textContent = activeWeeks > 0 ? `Over ${activeWeeks} actieve week/weken` : `Doel: ${targetHours}u p/w`;
       document.getElementById("thKm").style.display = state.settings.mode === "km" ? "" : "none";
 
       const weeklyGrid = document.getElementById("weeklyGrid");
@@ -1842,14 +1447,9 @@
         const otherPct = targetMin > 0 ? Math.min(100 - workPct - leavePct, (w.otherMin / targetMin) * 100) : 0;
         const rangeStr = `${w.monday.toLocaleDateString("nl-NL", { day: "numeric", month: "short" })} – ${w.sunday.toLocaleDateString("nl-NL", { day: "numeric", month: "short" })}`;
 
-        let diffClass = "zero";
-        let diffText = "Geen uren";
-        if (w.totalMin > 0) {
-          diffClass = diff >= 0 ? "ok" : "short";
-          diffText = formatMinutes(diff, true);
-        }
+        let diffClass = "zero", diffText = "Geen uren";
+        if (w.totalMin > 0) { diffClass = diff >= 0 ? "ok" : "short"; diffText = formatMinutes(diff, true); }
 
-        const isDone = diff >= 0 && w.totalMin > 0;
         const breakdownTags = [`<span>Gewerkt: <strong>${formatMinutes(w.workMin)}</strong></span>`];
         if (w.leaveMin > 0) breakdownTags.push(`<span class="tag-leave">Verlof: ${formatMinutes(w.leaveMin)}</span>`);
         if (w.otherMin > 0) breakdownTags.push(`<span class="tag-other">Feest/Ziek: ${formatMinutes(w.otherMin)}</span>`);
@@ -1858,23 +1458,15 @@
         const card = document.createElement("div");
         card.className = "week-card" + (w.key === currentWeekKey ? " is-current" : "");
         card.innerHTML = `
-          <div class="week-card-top">
-            <span>Week ${w.week}</span>
-            <span class="week-card-range">${rangeStr}</span>
-          </div>
-          <div class="week-hours-row">
-            <span class="week-hours-main">${formatMinutes(w.totalMin)}</span>
-            <span class="week-diff ${diffClass}">${diffText}</span>
-          </div>
+          <div class="week-card-top"><span>Week ${w.week}</span><span class="week-card-range">${rangeStr}</span></div>
+          <div class="week-hours-row"><span class="week-hours-main">${formatMinutes(w.totalMin)}</span><span class="week-diff ${diffClass}">${diffText}</span></div>
           <div class="progress-bar">
-            <div class="progress-fill ${isDone ? "done" : ""}" style="width:${workPct}%"></div>
+            <div class="progress-fill ${diff >= 0 && w.totalMin > 0 ? "done" : ""}" style="width:${workPct}%"></div>
             <div class="progress-fill leave" style="width:${leavePct}%"></div>
             <div class="progress-fill other" style="width:${otherPct}%"></div>
           </div>
           <div class="week-breakdown">${breakdownTags.join("")}</div>
-          <div class="week-actions">
-            <button type="button" class="btn-fill-this-week">Vul ma–vr in</button>
-          </div>
+          <div class="week-actions"><button type="button" class="btn-fill-this-week">Vul ma–vr in</button></div>
         `;
         card.querySelector(".btn-fill-this-week").addEventListener("click", () => fillWorkweek(w.monday));
         weeklyGrid.appendChild(card);
@@ -1890,26 +1482,20 @@
           const tr = document.createElement("tr");
           tr.style.cursor = "pointer";
           tr.addEventListener("click", () => openDayModal(key, holidays[key]));
-
           const [y, m, d] = key.split("-").map(Number);
-          const dateStr = new Date(y, m - 1, d).toLocaleDateString("nl-NL", {
-            weekday: "short", day: "numeric", month: "short"
-          });
+          const dateStr = new Date(y, m - 1, d).toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short" });
           const badgeClass = times.unpaidHoliday ? "unpaid" : ((entry.type === "sick" || entry.type === "holiday") ? "other" : entry.type);
           const badgeLabel = times.unpaidHoliday ? "Feestdag (onbetaald)" : TYPE_LABELS[entry.type];
           const timeRange = times.start && times.end ? `${times.start}–${times.end}` : (times.unpaidHoliday ? "Onbetaald" : (times.isNonWork ? "Standaard dag" : "-"));
-          const breakStr = times.start && times.end ? `${times.breakMin}m` : "-";
           const extraKm = getDayExtraKm(entry);
-          const kmCol = state.settings.mode === "km"
-            ? `<td>${entry.claimed ? getDayKm(entry).toFixed(1).replace(".", ",") : "-"}</td>`
-            : "";
+          const kmCol = state.settings.mode === "km" ? `<td>${entry.claimed ? getDayKm(entry).toFixed(1).replace(".", ",") : "-"}</td>` : "";
           const dayAmt = getDayAmount(entry);
 
           tr.innerHTML = `
             <td>${dateStr}</td>
             <td><span class="badge ${badgeClass}">${badgeLabel}</span></td>
             <td>${timeRange}</td>
-            <td>${breakStr}</td>
+            <td>${times.start && times.end ? `${times.breakMin}m` : "-"}</td>
             <td>${times.workMin > 0 ? formatMinutes(times.workMin) : "-"}</td>
             <td>${times.leaveMin > 0 ? formatMinutes(times.leaveMin) : "-"}</td>
             <td>${times.otherMin > 0 ? formatMinutes(times.otherMin) : "-"}</td>
@@ -1927,23 +1513,18 @@
     function updateDayPreview() {
       const isLeave = selectedType === "leave";
       const isHoliday = selectedType === "holiday";
-      const isSick = selectedType === "sick";
-      const isOther = isSick || isHoliday;
+      const isOther = selectedType === "sick" || isHoliday;
       const isNonWork = NON_WORK_TYPES.includes(selectedType);
-      const isPaidHoliday = document.getElementById("dayHolidayPaid").checked;
-      const isUnpaid = isHoliday && !isPaidHoliday;
+      const isUnpaid = isHoliday && !document.getElementById("dayHolidayPaid").checked;
 
-      const s = document.getElementById("dayStart").value;
-      const e = document.getElementById("dayEnd").value;
+      const sMin = parseMinutes(document.getElementById("dayStart").value);
+      const eMin = parseMinutes(document.getElementById("dayEnd").value);
       const b = Number(document.getElementById("dayBreak").value) || 0;
       const extraLeaveMin = Math.round((Number(document.getElementById("dayExtraLeave").value) || 0) * 60);
-      const sMin = parseMinutes(s);
-      const eMin = parseMinutes(e);
       const el = document.getElementById("dayHoursPreview");
-
       const stdHours = Number(state.settings.leaveDayHours) || 7.4;
-      document.getElementById("btnSetStandardDayHours").textContent = `Standaard (${String(stdHours).replace(".", ",")}u)`;
 
+      document.getElementById("btnSetStandardDayHours").textContent = `Standaard (${String(stdHours).replace(".", ",")}u)`;
       document.getElementById("holidayPaidRow").style.display = isHoliday ? "flex" : "none";
       el.classList.toggle("leave", isLeave);
       el.classList.toggle("other", isOther && !isUnpaid);
@@ -1954,55 +1535,35 @@
         el.innerHTML = `<span>Feestdag: onbetaald</span><span>Verlof: 0u 00m</span><span>Totaal: 0u 00m</span>`;
         return;
       }
-
       if (isNonWork && (sMin === null || eMin === null)) {
         const autoMin = Math.round(stdHours * 60);
-        if (isLeave) {
-          el.innerHTML = `<span>Gewerkt: 0u 00m</span><span>Verlof: ${formatMinutes(autoMin)}</span><span>Totaal: ${formatMinutes(autoMin)}</span>`;
-        } else {
-          const lbl = isHoliday ? "Feestdag" : "Ziek";
-          el.innerHTML = `<span>${lbl}: ${formatMinutes(autoMin)}</span><span>Verlof: 0u 00m</span><span>Totaal: ${formatMinutes(autoMin)}</span>`;
-        }
+        el.innerHTML = isLeave
+          ? `<span>Gewerkt: 0u 00m</span><span>Verlof: ${formatMinutes(autoMin)}</span><span>Totaal: ${formatMinutes(autoMin)}</span>`
+          : `<span>${isHoliday ? "Feestdag" : "Ziek"}: ${formatMinutes(autoMin)}</span><span>Verlof: 0u 00m</span><span>Totaal: ${formatMinutes(autoMin)}</span>`;
         return;
       }
-
       const net = (sMin !== null && eMin !== null && eMin > sMin) ? Math.max(0, (eMin - sMin) - b) : 0;
-      if (isLeave) {
-        el.innerHTML = `<span>Gewerkt: 0u 00m</span><span>Verlof: ${formatMinutes(net)}</span><span>Totaal: ${formatMinutes(net)}</span>`;
-      } else if (isOther) {
-        const lbl = isHoliday ? "Feestdag" : "Ziek";
-        el.innerHTML = `<span>${lbl}: ${formatMinutes(net)}</span><span>Verlof: 0u 00m</span><span>Totaal: ${formatMinutes(net)}</span>`;
-      } else {
-        el.innerHTML = `<span>Gewerkt: ${formatMinutes(net)}</span><span>Verlof: ${formatMinutes(extraLeaveMin)}</span><span>Totaal: ${formatMinutes(net + extraLeaveMin)}</span>`;
-      }
+      if (isLeave) el.innerHTML = `<span>Gewerkt: 0u 00m</span><span>Verlof: ${formatMinutes(net)}</span><span>Totaal: ${formatMinutes(net)}</span>`;
+      else if (isOther) el.innerHTML = `<span>${isHoliday ? "Feestdag" : "Ziek"}: ${formatMinutes(net)}</span><span>Verlof: 0u 00m</span><span>Totaal: ${formatMinutes(net)}</span>`;
+      else el.innerHTML = `<span>Gewerkt: ${formatMinutes(net)}</span><span>Verlof: ${formatMinutes(extraLeaveMin)}</span><span>Totaal: ${formatMinutes(net + extraLeaveMin)}</span>`;
     }
 
     function syncClaimFieldsUI() {
-      const claimed = document.getElementById("dayClaimed").checked;
-      document.getElementById("claimFields").style.display = claimed ? "flex" : "none";
+      document.getElementById("claimFields").style.display = document.getElementById("dayClaimed").checked ? "flex" : "none";
       document.getElementById("customAmountWrap").style.display = state.settings.mode === "day" ? "flex" : "none";
       document.getElementById("customKmWrap").style.display = state.settings.mode === "km" ? "flex" : "none";
     }
 
     function selectDayType(type, autoAdjustDefaults) {
       selectedType = type;
-      document.querySelectorAll("#dayTypeGrid .type-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.type === type);
-      });
-
+      document.querySelectorAll("#dayTypeGrid .type-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.type === type));
       if (autoAdjustDefaults) {
-        const isNonWork = NON_WORK_TYPES.includes(type);
         document.getElementById("dayClaimed").checked = (type === "office");
-        if (type === "holiday") {
-          document.getElementById("dayHolidayPaid").checked = true;
-        }
+        if (type === "holiday") document.getElementById("dayHolidayPaid").checked = true;
         syncClaimFieldsUI();
-
-        if (isNonWork) {
-          document.getElementById("dayStart").value = "";
-          document.getElementById("dayEnd").value = "";
-          document.getElementById("dayBreak").value = "";
-          document.getElementById("dayExtraLeave").value = "";
+        if (NON_WORK_TYPES.includes(type)) {
+          document.getElementById("dayStart").value = ""; document.getElementById("dayEnd").value = "";
+          document.getElementById("dayBreak").value = ""; document.getElementById("dayExtraLeave").value = "";
         } else {
           if (!document.getElementById("dayStart").value) document.getElementById("dayStart").value = state.settings.defaultStart;
           if (!document.getElementById("dayEnd").value) document.getElementById("dayEnd").value = state.settings.defaultEnd;
@@ -2016,21 +1577,12 @@
       editingDateKey = key;
       const existing = normalizeEntry(state.days[key]);
       const [y, m, d] = key.split("-").map(Number);
-
-      document.getElementById("dayModalTitle").textContent = new Date(y, m - 1, d).toLocaleDateString("nl-NL", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric"
-      });
-
+      document.getElementById("dayModalTitle").textContent = new Date(y, m - 1, d).toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       const banner = document.getElementById("dayHolidayBanner");
-      if (holidayName) {
-        banner.style.display = "block";
-        banner.textContent = `Nederlandse feestdag: ${holidayName}`;
-      } else {
-        banner.style.display = "none";
-      }
+      if (holidayName) { banner.style.display = "block"; banner.textContent = `Nederlandse feestdag: ${holidayName}`; }
+      else banner.style.display = "none";
 
       document.getElementById("routeCalcStatus").textContent = "Vul 'Van' en 'Naar' in en klik op Bereken km (gratis via OpenStreetMap).";
-
       if (existing) {
         document.getElementById("dayClaimed").checked = Boolean(existing.claimed);
         document.getElementById("dayHolidayPaid").checked = existing.paidHoliday !== false;
@@ -2049,36 +1601,24 @@
         selectDayType(existing.type, false);
       } else {
         document.getElementById("dayHolidayPaid").checked = true;
-        document.getElementById("dayAmount").value = "";
-        document.getElementById("dayKm").value = "";
-        document.getElementById("dayFrom").value = state.settings.defaultFrom || "";
-        document.getElementById("dayTo").value = "";
-        document.getElementById("dayExtraRoundTrip").checked = true;
-        document.getElementById("dayExtraKm").value = "";
-        document.getElementById("dayRouteText").value = "";
-        document.getElementById("dayExtraLeave").value = "";
+        document.getElementById("dayAmount").value = ""; document.getElementById("dayKm").value = "";
+        document.getElementById("dayFrom").value = state.settings.defaultFrom || ""; document.getElementById("dayTo").value = "";
+        document.getElementById("dayExtraRoundTrip").checked = true; document.getElementById("dayExtraKm").value = "";
+        document.getElementById("dayRouteText").value = ""; document.getElementById("dayExtraLeave").value = "";
         document.getElementById("dayNote").value = holidayName || "";
         document.getElementById("dayStart").value = holidayName ? "" : state.settings.defaultStart;
         document.getElementById("dayEnd").value = holidayName ? "" : state.settings.defaultEnd;
         document.getElementById("dayBreak").value = holidayName ? "" : state.settings.defaultBreak;
         selectDayType(holidayName ? "holiday" : "office", true);
       }
-
-      updateMapsLink();
-      syncClaimFieldsUI();
+      updateMapsLink(); syncClaimFieldsUI();
       document.getElementById("btnDeleteDay").style.visibility = existing ? "visible" : "hidden";
       document.getElementById("dayModal").classList.add("open");
     }
 
-    function closeDayModal() {
-      document.getElementById("dayModal").classList.remove("open");
-      editingDateKey = null;
-    }
+    function closeDayModal() { document.getElementById("dayModal").classList.remove("open"); editingDateKey = null; }
 
-    // Event listeners voor routeberekening
-    ["dayFrom", "dayTo"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateMapsLink);
-    });
+    ["dayFrom", "dayTo"].forEach((id) => document.getElementById(id).addEventListener("input", updateMapsLink));
 
     document.getElementById("btnCalcRoute").addEventListener("click", async () => {
       const fromVal = document.getElementById("dayFrom").value.trim();
@@ -2086,14 +1626,8 @@
       const isRoundTrip = document.getElementById("dayExtraRoundTrip").checked;
       const statusEl = document.getElementById("routeCalcStatus");
       const btn = document.getElementById("btnCalcRoute");
-
-      if (!fromVal || !toVal) {
-        statusEl.textContent = "Vul eerst zowel 'Van' als 'Naar' in.";
-        return;
-      }
-
-      btn.disabled = true;
-      statusEl.textContent = "Route en kilometers berekenen...";
+      if (!fromVal || !toVal) { statusEl.textContent = "Vul eerst zowel 'Van' als 'Naar' in."; return; }
+      btn.disabled = true; statusEl.textContent = "Route en kilometers berekenen...";
       try {
         const res = await calculateRouteKm(fromVal, toVal, isRoundTrip);
         document.getElementById("dayExtraKm").value = res.km;
@@ -2103,86 +1637,49 @@
         updateMapsLink();
       } catch (err) {
         statusEl.textContent = err.message || "Kon de route niet berekenen. Controleer de adressen.";
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     document.getElementById("btnSetStandardDayHours").addEventListener("click", () => {
       const stdHours = Number(state.settings.leaveDayHours) || 7.4;
-      const startStr = document.getElementById("dayStart").value || state.settings.defaultStart || "07:30";
-      const startMin = parseMinutes(startStr) ?? 450;
-      const endMin = startMin + Math.round(stdHours * 60);
+      const startMin = parseMinutes(document.getElementById("dayStart").value || state.settings.defaultStart || "07:30") ?? 450;
       document.getElementById("dayStart").value = minutesToHHMM(startMin);
-      document.getElementById("dayEnd").value = minutesToHHMM(endMin);
+      document.getElementById("dayEnd").value = minutesToHHMM(startMin + Math.round(stdHours * 60));
       document.getElementById("dayBreak").value = 0;
       updateDayPreview();
     });
 
-    document.querySelectorAll("#dayTypeGrid .type-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectDayType(btn.dataset.type, true));
-    });
-
+    document.querySelectorAll("#dayTypeGrid .type-btn").forEach((btn) => btn.addEventListener("click", () => selectDayType(btn.dataset.type, true)));
     document.getElementById("dayHolidayPaid").addEventListener("change", updateDayPreview);
     document.getElementById("dayClaimed").addEventListener("change", syncClaimFieldsUI);
-    ["dayStart", "dayEnd", "dayBreak", "dayExtraLeave"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateDayPreview);
-    });
+    ["dayStart", "dayEnd", "dayBreak", "dayExtraLeave"].forEach((id) => document.getElementById(id).addEventListener("input", updateDayPreview));
 
     document.getElementById("btnSaveDay").addEventListener("click", () => {
       if (!editingDateKey) return;
-      const obj = {
-        type: selectedType,
-        claimed: document.getElementById("dayClaimed").checked
+      const obj = { type: selectedType, claimed: document.getElementById("dayClaimed").checked, extraRoundTrip: document.getElementById("dayExtraRoundTrip").checked };
+      if (selectedType === "holiday") obj.paidHoliday = document.getElementById("dayHolidayPaid").checked;
+      const map = {
+        amount: ["dayAmount", Number], km: ["dayKm", Number], fromAddr: ["dayFrom", String], toAddr: ["dayTo", String],
+        extraKm: ["dayExtraKm", Number], routeText: ["dayRouteText", String], start: ["dayStart", String],
+        end: ["dayEnd", String], breakMin: ["dayBreak", Number], extraLeaveHours: ["dayExtraLeave", Number], note: ["dayNote", String]
       };
-      if (selectedType === "holiday") {
-        obj.paidHoliday = document.getElementById("dayHolidayPaid").checked;
-      }
-      const amountVal = document.getElementById("dayAmount").value.trim();
-      const kmVal = document.getElementById("dayKm").value.trim();
-      const fromVal = document.getElementById("dayFrom").value.trim();
-      const toVal = document.getElementById("dayTo").value.trim();
-      const extraKmVal = document.getElementById("dayExtraKm").value.trim();
-      const routeTextVal = document.getElementById("dayRouteText").value.trim();
-      const startVal = document.getElementById("dayStart").value;
-      const endVal = document.getElementById("dayEnd").value;
-      const breakVal = document.getElementById("dayBreak").value.trim();
-      const extraLeaveVal = document.getElementById("dayExtraLeave").value.trim();
-      const noteVal = document.getElementById("dayNote").value.trim();
-
-      if (amountVal !== "") obj.amount = Number(amountVal);
-      if (kmVal !== "") obj.km = Number(kmVal);
-      if (fromVal) obj.fromAddr = fromVal;
-      if (toVal) obj.toAddr = toVal;
-      obj.extraRoundTrip = document.getElementById("dayExtraRoundTrip").checked;
-      if (extraKmVal !== "" && Number(extraKmVal) > 0) obj.extraKm = Number(extraKmVal);
-      if (routeTextVal) obj.routeText = routeTextVal;
-      if (startVal) obj.start = startVal;
-      if (endVal) obj.end = endVal;
-      if (breakVal !== "") obj.breakMin = Number(breakVal);
-      if (extraLeaveVal !== "" && Number(extraLeaveVal) > 0) obj.extraLeaveHours = Number(extraLeaveVal);
-      if (noteVal) obj.note = noteVal;
-
+      Object.keys(map).forEach((k) => {
+        const val = document.getElementById(map[k][0]).value.trim();
+        if (val !== "") obj[k] = map[k][1](val);
+      });
       state.days[editingDateKey] = obj;
       saveState("Dag opgeslagen");
       closeDayModal();
     });
 
     document.getElementById("btnDeleteDay").addEventListener("click", () => {
-      if (editingDateKey && state.days[editingDateKey]) {
-        delete state.days[editingDateKey];
-        saveState("Dag gewist");
-      }
+      if (editingDateKey && state.days[editingDateKey]) { delete state.days[editingDateKey]; saveState("Dag gewist"); }
       closeDayModal();
     });
 
     document.getElementById("btnCloseDayModal").addEventListener("click", closeDayModal);
     document.getElementById("btnCancelDay").addEventListener("click", closeDayModal);
-
-    document.getElementById("btnQuickFillWeek").addEventListener("click", () => {
-      const info = getISOWeekInfo(new Date());
-      fillWorkweek(info.monday);
-    });
+    document.getElementById("btnQuickFillWeek").addEventListener("click", () => fillWorkweek(getISOWeekInfo(new Date()).monday));
 
     document.querySelectorAll("#viewTabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2199,7 +1696,6 @@
       document.getElementById("setDayFields").style.display = mode === "day" ? "flex" : "none";
       document.getElementById("setKmFields").style.display = mode === "km" ? "flex" : "none";
     }
-
     document.getElementById("setMode").addEventListener("change", syncSettingsModeUI);
 
     document.getElementById("btnSettings").addEventListener("click", () => {
@@ -2221,9 +1717,7 @@
       document.getElementById("settingsModal").classList.add("open");
     });
 
-    function closeSettings() {
-      document.getElementById("settingsModal").classList.remove("open");
-    }
+    function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
 
     document.getElementById("btnSaveSettings").addEventListener("click", () => {
       state.settings = Object.assign({}, state.settings, {
@@ -2252,57 +1746,30 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `reisdagen-backup-${todayKey()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("JSON back-up gedownload");
+      a.href = url; a.download = `reisdagen-backup-${todayKey()}.json`; a.click();
+      URL.revokeObjectURL(url); showToast("JSON back-up gedownload");
     });
 
-    document.getElementById("btnImportJson").addEventListener("click", () => {
-      document.getElementById("jsonFileInput").click();
-    });
-
+    document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("jsonFileInput").click());
     document.getElementById("jsonFileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!parsed || !parsed.days) throw new Error("Ongeldig bestand");
+          if (!parsed || !parsed.days) throw new Error();
           const days = {};
           Object.keys(parsed.days).forEach((k) => { days[k] = normalizeEntry(parsed.days[k]); });
-          state = {
-            settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
-            days
-          };
-          saveState("Back-up hersteld");
-          closeSettings();
-        } catch (err) {
-          showToast("Ongeldig JSON-bestand");
-        }
+          state = { settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}), days };
+          saveState("Back-up hersteld"); closeSettings();
+        } catch { showToast("Ongeldig JSON-bestand"); }
       };
-      reader.readAsText(file);
-      e.target.value = "";
+      reader.readAsText(file); e.target.value = "";
     });
 
-    document.getElementById("btnPrevMonth").addEventListener("click", () => {
-      currentMonth--;
-      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-      render();
-    });
-    document.getElementById("btnNextMonth").addEventListener("click", () => {
-      currentMonth++;
-      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-      render();
-    });
-    document.getElementById("btnToday").addEventListener("click", () => {
-      const now = new Date();
-      currentYear = now.getFullYear();
-      currentMonth = now.getMonth();
-      render();
-    });
+    document.getElementById("btnPrevMonth").addEventListener("click", () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } render(); });
+    document.getElementById("btnNextMonth").addEventListener("click", () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } render(); });
+    document.getElementById("btnToday").addEventListener("click", () => { const now = new Date(); currentYear = now.getFullYear(); currentMonth = now.getMonth(); render(); });
 
     document.querySelectorAll(".filter-tabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2319,104 +1786,116 @@
       const rows = [["Datum", "Dagtype", "Doorbetaald", "Reisdag", "Begintijd", "Eindtijd", "Pauze (min)", "Gewerkt (uur)", "Verlof (uur)", "Feest/Ziek (uur)", "Extra km", "Route", "Woon-werk km", "Vergoeding (EUR)", "Notitie"]];
       for (let d = 1; d <= daysInMonth; d++) {
         const key = dateKeyOf(currentYear, currentMonth, d);
-        const entry = normalizeEntry(state.days[key]);
-        if (!entry) continue;
+        const entry = normalizeEntry(state.days[key]); if (!entry) continue;
         const times = getEffectiveTimes(entry);
         const extraKm = getDayExtraKm(entry);
-        const km = entry.claimed && state.settings.mode === "km" ? getDayKm(entry).toFixed(1).replace(".", ",") : "";
-        const amt = getDayAmount(entry).toFixed(2).replace(".", ",");
-        const paidCol = entry.type === "holiday" ? (entry.paidHoliday === false ? "Nee" : "Ja") : "N.v.t.";
         rows.push([
-          key,
-          TYPE_LABELS[entry.type],
-          paidCol,
-          entry.claimed ? "Ja" : "Nee",
-          times.start || "",
-          times.end || "",
-          times.breakMin || 0,
-          (times.workMin / 60).toFixed(2).replace(".", ","),
-          (times.leaveMin / 60).toFixed(2).replace(".", ","),
-          (times.otherMin / 60).toFixed(2).replace(".", ","),
-          extraKm > 0 ? extraKm.toFixed(1).replace(".", ",") : "",
-          entry.routeText || "",
-          km,
-          amt,
-          (entry.note || "").replace(/\n/g, " ")
+          key, TYPE_LABELS[entry.type], entry.type === "holiday" ? (entry.paidHoliday === false ? "Nee" : "Ja") : "N.v.t.",
+          entry.claimed ? "Ja" : "Nee", times.start || "", times.end || "", times.breakMin || 0,
+          (times.workMin / 60).toFixed(2).replace(".", ","), (times.leaveMin / 60).toFixed(2).replace(".", ","),
+          (times.otherMin / 60).toFixed(2).replace(".", ","), extraKm > 0 ? extraKm.toFixed(1).replace(".", ",") : "",
+          entry.routeText || "", entry.claimed && state.settings.mode === "km" ? getDayKm(entry).toFixed(1).replace(".", ",") : "",
+          getDayAmount(entry).toFixed(2).replace(".", ","), (entry.note || "").replace(/\n/g, " ")
         ]);
       }
       const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `reisdagen-${currentYear}-${pad(currentMonth + 1)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("CSV geëxporteerd");
+      a.href = url; a.download = `reisdagen-${currentYear}-${pad(currentMonth + 1)}.csv`; a.click();
+      URL.revokeObjectURL(url); showToast("CSV geëxporteerd");
     });
 
     render();
   </script>
 
-  <!-- Firebase Cloud Synchronisatie (reisdagen-app) -->
+  <!-- Firebase Auth + Firestore Cloud Synchronisatie -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    const firebaseConfig = {
+      apiKey: "AIzaSyDAR_ZVbI4dcX3kzXOiMRl6ay5aPhnI7EQ",
+      authDomain: "reisdagen-app.firebaseapp.com",
+      projectId: "reisdagen-app",
+      storageBucket: "reisdagen-app.firebasestorage.app",
+      messagingSenderId: "54133386492",
+      appId: "1:54133386492:web:a9b74dcda6d07ec787bb79",
+      measurementId: "G-6WT9B14NPX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const db = getFirestore(app);
+    const syncRef = doc(db, "reisdagen_data", "hoofdoverzicht");
+
+    const authScreen = document.getElementById("authScreen");
+    const appRoot = document.getElementById("appRoot");
     const badge = document.getElementById("cloudBadge");
-    try {
-      const firebaseConfig = {
-        apiKey: "AIzaSyDAR_ZVbI4dcX3kzXOiMRl6ay5aPhnI7EQ",
-        authDomain: "reisdagen-app.firebaseapp.com",
-        projectId: "reisdagen-app",
-        storageBucket: "reisdagen-app.firebasestorage.app",
-        messagingSenderId: "54133386492",
-        appId: "1:54133386492:web:a9b74dcda6d07ec787bb79",
-        measurementId: "G-6WT9B14NPX"
-      };
+    const authError = document.getElementById("authError");
+    const loggedInEmail = document.getElementById("loggedInEmail");
 
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const syncRef = doc(db, "reisdagen_data", "hoofdoverzicht");
+    let unsubSnapshot = null;
+    let lastPushAt = 0;
 
-      let lastPushAt = 0;
+    document.getElementById("btnGoogleLogin").addEventListener("click", async () => {
+      authError.textContent = "";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error("Login fout:", err);
+        authError.textContent = err.message || "Inloggen mislukt.";
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", async () => {
+      document.getElementById("settingsModal").classList.remove("open");
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+
+      if (!user) {
+        authScreen.style.display = "flex";
+        appRoot.style.display = "none";
+        badge.style.display = "none";
+        loggedInEmail.textContent = "Niet ingelogd";
+        window.__pushReisdagenToCloud = null;
+        return;
+      }
+
+      authScreen.style.display = "none";
+      appRoot.style.display = "block";
+      badge.style.display = "block";
+      loggedInEmail.textContent = user.email || "Ingelogd";
 
       window.__pushReisdagenToCloud = function(data) {
         badge.textContent = "Cloud: opslaan...";
         lastPushAt = Date.now();
-        setDoc(syncRef, {
-          state: data,
-          updatedAt: new Date().toISOString()
-        }).then(() => {
-          badge.textContent = "Cloud: opgeslagen";
-        }).catch((err) => {
-          console.error("Cloud opslaan mislukt:", err);
-          badge.textContent = "Cloud: fout";
-        });
+        setDoc(syncRef, { state: data, updatedAt: new Date().toISOString() })
+          .then(() => { badge.textContent = "Cloud: opgeslagen"; })
+          .catch((err) => {
+            console.error("Cloud opslaan mislukt:", err);
+            badge.textContent = "Cloud: geen toegang";
+          });
       };
 
-      onSnapshot(syncRef, (snap) => {
-        if (!snap.exists()) {
-          badge.textContent = "Cloud: verbonden";
-          return;
-        }
-        if (Date.now() - lastPushAt < 1200) {
-          badge.textContent = "Cloud: opgeslagen";
-          return;
-        }
+      unsubSnapshot = onSnapshot(syncRef, (snap) => {
+        if (!snap.exists()) { badge.textContent = "Cloud: verbonden"; return; }
+        if (Date.now() - lastPushAt < 1200) { badge.textContent = "Cloud: opgeslagen"; return; }
         const remote = snap.data().state;
         if (remote && window.__applyCloudState) {
           window.__applyCloudState(remote);
           badge.textContent = "Cloud: up-to-date";
         }
       }, (err) => {
-        console.error("Firebase fout:", err);
-        badge.textContent = "Cloud: offline";
+        console.error("Firebase luisterfout:", err);
+        badge.textContent = "Cloud: geen toegang";
       });
-    } catch (err) {
-      console.error("Firebase init fout:", err);
-      badge.textContent = "Cloud: lokaal";
-    }
+    });
   </script>
 </body>
 </html>
