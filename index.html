@@ -122,6 +122,17 @@
       border-radius: 10px;
     }
 
+    button.chip-btn {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+    button.chip-btn:hover { background: #dcebfb; }
+
     svg {
       width: 16px;
       height: 16px;
@@ -740,6 +751,10 @@
       border-top: 1px solid var(--border);
       padding-top: 12px;
       margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     /* Cloud Badge & Toast */
@@ -995,7 +1010,10 @@
           </div>
         </div>
 
-        <div class="section-divider">Werktijden & Pauze</div>
+        <div class="section-divider">
+          <span>Werktijden & Pauze</span>
+          <button type="button" class="chip-btn" id="btnSetStandardDayHours">Standaard (7,4u)</button>
+        </div>
         <div class="field-row-3">
           <div class="field">
             <label for="dayStart">Start</label>
@@ -1086,7 +1104,7 @@
           </div>
         </div>
 
-        <div class="section-divider">Werktijden & Pauze</div>
+        <div class="section-divider"><span>Werktijden & Pauze</span></div>
         <div class="field-row-3">
           <div class="field">
             <label for="setStart">Start</label>
@@ -1122,7 +1140,7 @@
           </label>
         </div>
 
-        <div class="section-divider">Back-up & Herstel (JSON)</div>
+        <div class="section-divider"><span>Back-up & Herstel (JSON)</span></div>
         <div class="field-row">
           <button type="button" id="btnExportJson">Exporteer JSON</button>
           <button type="button" id="btnImportJson">Importeer JSON</button>
@@ -1193,7 +1211,6 @@
     function normalizeEntry(entry) {
       if (!entry) return null;
       if (entry.type && TYPE_LABELS[entry.type]) return entry;
-      // Backward compatibility met v1 entries
       let type = "office";
       if (!entry.claimed) {
         const r = (entry.reason || "").toLowerCase();
@@ -1255,19 +1272,16 @@
       return dateKeyOf(now.getFullYear(), now.getMonth(), now.getDate());
     };
 
-    // Nederlandse feestdagen automatisch berekenen voor elk jaar
     function getDutchHolidays(year) {
       const map = {};
       const add = (m, d, name) => { map[dateKeyOf(year, m, d)] = name; };
       add(0, 1, "Nieuwjaarsdag");
-      // Koningsdag: 27 april (of 26 april als 27 op zondag valt)
       const kd = new Date(year, 3, 27);
       add(3, kd.getDay() === 0 ? 26 : 27, "Koningsdag");
       add(4, 5, "Bevrijdingsdag");
       add(11, 25, "1e Kerstdag");
       add(11, 26, "2e Kerstdag");
 
-      // Paasdatum (Meeus/Jones/Butcher algoritme)
       const a = year % 19;
       const b = Math.floor(year / 100);
       const c = year % 100;
@@ -1312,6 +1326,11 @@
       const m = abs % 60;
       const sign = rounded < 0 ? "-" : (showPlus && rounded > 0 ? "+" : "");
       return `${sign}${h}u ${pad(m)}m`;
+    }
+
+    function minutesToHHMM(totalMin) {
+      const clamped = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      return `${pad(Math.floor(clamped / 60))}:${pad(clamped % 60)}`;
     }
 
     function getISOWeekInfo(date) {
@@ -1398,7 +1417,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Bulk-invoer voor een werkweek (ma-vr)
     function fillWorkweek(mondayDate) {
       const holidays = getDutchHolidays(mondayDate.getFullYear());
       let added = 0;
@@ -1406,7 +1424,7 @@
         const d = new Date(mondayDate);
         d.setDate(mondayDate.getDate() + i);
         const k = dateKeyOf(d.getFullYear(), d.getMonth(), d.getDate());
-        if (state.days[k]) continue; // bestaande dagen niet overschrijven
+        if (state.days[k]) continue;
 
         if (holidays[k]) {
           state.days[k] = { type: "holiday", claimed: false, note: holidays[k] };
@@ -1471,14 +1489,12 @@
       const tKey = todayKey();
       const currentWeekKey = getISOWeekInfo(new Date()).key;
 
-      // Weekdagen header
       const weekdaysEl = document.getElementById("calWeekdays");
       weekdaysEl.classList.toggle("show-weekends", showWeekends);
       weekdaysEl.innerHTML = showWeekends
         ? "<div>Wk</div><div>Ma</div><div>Di</div><div>Wo</div><div>Do</div><div>Vr</div><div>Za</div><div>Zo</div>"
         : "<div>Wk</div><div>Ma</div><div>Di</div><div>Wo</div><div>Do</div><div>Vr</div>";
 
-      // Groepeer dagen per ISO-week voor de rijen
       const weeksMap = computeWeeksForMonth(daysInMonth);
       const rowsContainer = document.getElementById("calendarRows");
       rowsContainer.innerHTML = "";
@@ -1555,7 +1571,6 @@
         rowsContainer.appendChild(row);
       });
 
-      // Maandtotalen & tabeldata
       let totalClaimed = 0;
       let totalAmount = 0;
       let totalWorkMin = 0;
@@ -1578,7 +1593,6 @@
         }
       }
 
-      // Lopende urenbalans over weken waarin uren zijn geboekt
       const targetHours = Number(state.settings.weeklyTargetHours) || 37;
       const targetMin = targetHours * 60;
       let balanceMin = 0;
@@ -1590,7 +1604,6 @@
         }
       });
 
-      // KPI's
       document.getElementById("kpiDays").textContent = totalClaimed;
       document.getElementById("kpiDaysSub").textContent = state.settings.mode === "day"
         ? `${eur(state.settings.dailyRate)} per reisdag`
@@ -1608,7 +1621,6 @@
 
       document.getElementById("thKm").style.display = state.settings.mode === "km" ? "" : "none";
 
-      // Weken-tab renderen
       const weeklyGrid = document.getElementById("weeklyGrid");
       document.getElementById("weeklyTargetHint").textContent = `Doel: ${targetHours} uur per week (gewerkt + verlof/ziek/feestdag)`;
       weeklyGrid.innerHTML = "";
@@ -1654,7 +1666,6 @@
         weeklyGrid.appendChild(card);
       });
 
-      // Overzicht-tab renderen
       const tbody = document.getElementById("summaryBody");
       tbody.innerHTML = "";
       if (tableRows.length === 0) {
@@ -1693,7 +1704,6 @@
       }
     }
 
-    // Dag Modal logica
     function updateDayPreview() {
       const isLeave = LEAVE_TYPES.includes(selectedType);
       const s = document.getElementById("dayStart").value;
@@ -1704,11 +1714,14 @@
       const eMin = parseMinutes(e);
       const el = document.getElementById("dayHoursPreview");
 
+      const stdHours = Number(state.settings.leaveDayHours) || 7.4;
+      document.getElementById("btnSetStandardDayHours").textContent = `Standaard (${String(stdHours).replace(".", ",")}u)`;
+
       el.classList.toggle("leave", isLeave);
       document.getElementById("partialLeaveWrap").style.display = isLeave ? "none" : "flex";
 
       if (isLeave && (sMin === null || eMin === null)) {
-        const autoMin = Math.round((Number(state.settings.leaveDayHours) || 7.4) * 60);
+        const autoMin = Math.round(stdHours * 60);
         el.innerHTML = `<span>Gewerkt: 0u 00m</span><span>Verlof: ${formatMinutes(autoMin)}</span><span>Totaal: ${formatMinutes(autoMin)}</span>`;
         return;
       }
@@ -1799,6 +1812,18 @@
       editingDateKey = null;
     }
 
+    // Knop: Standaard (7,4u) invullen
+    document.getElementById("btnSetStandardDayHours").addEventListener("click", () => {
+      const stdHours = Number(state.settings.leaveDayHours) || 7.4;
+      const startStr = document.getElementById("dayStart").value || state.settings.defaultStart || "07:30";
+      const startMin = parseMinutes(startStr) ?? 450;
+      const endMin = startMin + Math.round(stdHours * 60);
+      document.getElementById("dayStart").value = minutesToHHMM(startMin);
+      document.getElementById("dayEnd").value = minutesToHHMM(endMin);
+      document.getElementById("dayBreak").value = 0;
+      updateDayPreview();
+    });
+
     document.querySelectorAll("#dayTypeGrid .type-btn").forEach((btn) => {
       btn.addEventListener("click", () => selectDayType(btn.dataset.type, true));
     });
@@ -1846,13 +1871,11 @@
     document.getElementById("btnCloseDayModal").addEventListener("click", closeDayModal);
     document.getElementById("btnCancelDay").addEventListener("click", closeDayModal);
 
-    // Snelle knop bovenin: vul huidige week in
     document.getElementById("btnQuickFillWeek").addEventListener("click", () => {
       const info = getISOWeekInfo(new Date());
       fillWorkweek(info.monday);
     });
 
-    // Tabs (Segmented Control)
     document.querySelectorAll("#viewTabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeView = btn.dataset.view;
@@ -1863,7 +1886,6 @@
       });
     });
 
-    // Instellingen Modal
     function syncSettingsModeUI() {
       const mode = document.getElementById("setMode").value;
       document.getElementById("setDayFields").style.display = mode === "day" ? "flex" : "none";
@@ -1916,7 +1938,6 @@
     document.getElementById("btnCloseSettings").addEventListener("click", closeSettings);
     document.getElementById("btnCancelSettings").addEventListener("click", closeSettings);
 
-    // JSON Back-up & Herstel
     document.getElementById("btnExportJson").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1956,7 +1977,6 @@
       e.target.value = "";
     });
 
-    // Maandnavigatie & filters
     document.getElementById("btnPrevMonth").addEventListener("click", () => {
       currentMonth--;
       if (currentMonth < 0) { currentMonth = 11; currentYear--; }
@@ -1982,7 +2002,6 @@
       });
     });
 
-    // Print & CSV Export
     document.getElementById("btnPrint").addEventListener("click", () => window.print());
 
     document.getElementById("btnExportCsv").addEventListener("click", () => {
