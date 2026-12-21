@@ -2452,5 +2452,87 @@
         loadData();
         renderAll();
     </script>
+<!-- Firebase Cloud Synchronisatie (reisdagen-app) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDAR_ZVbI4dcX3kzXOiMRl6ay5aPhnI7EQ",
+    authDomain: "reisdagen-app.firebaseapp.com",
+    projectId: "reisdagen-app",
+    storageBucket: "reisdagen-app.firebasestorage.app",
+    messagingSenderId: "54133386492",
+    appId: "1:54133386492:web:a9b74dcda6d07ec787bb79",
+    measurementId: "G-6WT9B14NPX"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const syncRef = doc(db, "reisdagen_data", "hoofdoverzicht");
+
+  // Status-badge rechtsonder in beeld
+  const badge = document.createElement("div");
+  badge.style.cssText = "position:fixed;bottom:14px;right:14px;padding:6px 12px;border-radius:999px;font:500 12px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;border:1px solid #d2d2d7;color:#1d1d1f;box-shadow:0 2px 8px rgba(0,0,0,0.08);z-index:9999;";
+  badge.textContent = "Cloud: verbinden...";
+  document.body.appendChild(badge);
+
+  let isUpdatingFromCloud = false;
+  let lastSnapshotJson = JSON.stringify(localStorage);
+
+  // 1. Live ophalen vanuit Firebase (als je op een ander apparaat iets wijzigt)
+  onSnapshot(syncRef, (snap) => {
+    if (!snap.exists()) {
+      badge.textContent = "Cloud: verbonden";
+      return;
+    }
+    const cloudData = snap.data().storage || {};
+    const cloudJson = JSON.stringify(cloudData);
+    const localJson = JSON.stringify(localStorage);
+
+    if (cloudJson !== localJson) {
+      isUpdatingFromCloud = true;
+      Object.keys(cloudData).forEach((key) => {
+        localStorage.setItem(key, cloudData[key]);
+      });
+      lastSnapshotJson = JSON.stringify(localStorage);
+      badge.textContent = "Cloud: gesynchroniseerd";
+      isUpdatingFromCloud = false;
+      location.reload();
+    } else {
+      badge.textContent = "Cloud: up-to-date";
+    }
+  }, (err) => {
+    console.error("Firebase fout:", err);
+    badge.textContent = "Cloud: offline / fout";
+  });
+
+  // 2. Automatisch opslaan naar Firebase zodra localStorage wijzigt
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    originalSetItem(key, value);
+    if (isUpdatingFromCloud) return;
+
+    const currentJson = JSON.stringify(localStorage);
+    if (currentJson !== lastSnapshotJson) {
+      lastSnapshotJson = currentJson;
+      badge.textContent = "Cloud: opslaan...";
+      const payload = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        payload[k] = localStorage.getItem(k);
+      }
+      setDoc(syncRef, {
+        storage: payload,
+        updatedAt: new Date().toISOString()
+      }).then(() => {
+        badge.textContent = "Cloud: opgeslagen";
+      }).catch((err) => {
+        console.error("Opslaan mislukt:", err);
+        badge.textContent = "Cloud: opslaan mislukt";
+      });
+    }
+  };
+</script>
 </body>
 </html>
